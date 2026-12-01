@@ -60,50 +60,10 @@ export default function Contato() {
       <section className="min-h-screen pt-28 md:pt-36 pb-20 bg-brand-mineral text-brand-ink">
         <div className="container mx-auto px-6">
           <div className="contact-layout">
-            <div className="contact-information">
-              <p className="font-mono text-xs uppercase tracking-[0.18em] font-bold text-brand-cyan-dark mb-5">Converse com Bruno</p>
-              <h1 className="page-title text-4xl sm:text-5xl md:text-6xl font-medium tracking-tight leading-[1.03] mb-7">
-                Vamos conversar sobre seu projeto.
-              </h1>
-              <p className="text-lg text-brand-muted leading-relaxed max-w-xl mb-9">
-                A conversa inicial é conduzida diretamente por <strong>Bruno Correa Gomes</strong>. Vamos entender o momento do negócio e identificar oportunidades de evolução na marca, no site e na presença digital.
-              </p>
-
-              <a href="#contact-form-title" className="lg:hidden inline-flex items-center gap-3 mb-9 text-sm font-semibold underline underline-offset-4">Contar sobre meu projeto <ArrowUpRight size={16} aria-hidden="true" /></a>
-
-              <div className="p-6 md:p-7 bg-brand-warm border border-brand-line mb-9">
-                <h2 className="text-sm font-bold uppercase tracking-wider mb-4">Como funciona</h2>
-                <ol className="list-decimal list-inside space-y-3 text-sm text-brand-muted leading-relaxed">
-                  <li><strong className="text-brand-ink">Você envia o contexto:</strong> informe sua prioridade e seus dados de contato.</li>
-                  <li><strong className="text-brand-ink">Leitura preliminar:</strong> analisamos a presença digital e os objetivos informados.</li>
-                  <li><strong className="text-brand-ink">Próximo passo:</strong> Bruno responde pelo e-mail informado para combinar uma conversa, sem compromisso.</li>
-                </ol>
-              </div>
-
-              <div className="grid sm:grid-cols-2 gap-6 border-t border-brand-line pt-7 text-sm">
-                <div className="flex items-start gap-3">
-                  <Phone size={18} className="text-brand-cyan-dark shrink-0 mt-0.5" />
-                  <div><span className="font-semibold block mb-1">WhatsApp & telefone</span><a href="tel:+5519992364061" className="text-brand-muted hover:text-brand-ink">+55 (19) 99236-4061</a></div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <Mail size={18} className="text-brand-cyan-dark shrink-0 mt-0.5" />
-                  <div><span className="font-semibold block mb-1">E-mail</span><a href="mailto:orvaliastudio@gmail.com" className="text-brand-muted underline underline-offset-2">orvaliastudio@gmail.com</a></div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <MapPin size={18} className="text-brand-cyan-dark shrink-0 mt-0.5" />
-                  <div><span className="font-semibold block mb-1">Atuação</span><span className="text-brand-muted">Indaiatuba, Campinas e região. Atendimento remoto e presencial mediante agendamento.</span></div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <Clock size={18} className="text-brand-cyan-dark shrink-0 mt-0.5" />
-                  <div><span className="font-semibold block mb-1">Atendimento</span><span className="text-brand-muted">Segunda a sexta, em horário comercial.</span></div>
-                </div>
-              </div>
-            </div>
-
             <section aria-labelledby="contact-form-title" className="inquiry-panel contact-form min-w-0">
               <div className="inquiry-heading">
                 <span className="inquiry-eyebrow">Uma boa conversa começa aqui</span>
-                <h2 id="contact-form-title" tabIndex={-1}>O que você quer transformar?</h2>
+                <h1 id="contact-form-title" tabIndex={-1}>O que você quer transformar?</h1>
                 <p>Conte o essencial. O próximo passo a gente constrói junto.</p>
               </div>
               {status === 'success' ? <div className="inquiry-confirmation" role="status"><Check size={36} aria-hidden="true" /><h3 ref={successHeading} tabIndex={-1}>Seu projeto chegou até nós.</h3><p>Solicitação recebida pela Orvalia. Vamos analisar o contexto e responder pelo e-mail informado.</p><p>Prefere conversar agora? <a href="mailto:orvaliastudio@gmail.com">Escreva para orvaliastudio@gmail.com</a>.</p><button type="button" onClick={() => { setStatus('idle'); started.current = false; }}>Enviar outro projeto</button></div> : <form onSubmit={onSubmit} onFocusCapture={() => { if (!started.current) { started.current = true; trackEvent('contact_form_start', { source_page: '/contato/' }); } }}>
@@ -152,6 +112,46 @@ export default function Contato() {
                 </div>
               </form>}
             </section>
+
+            <div className="contact-information">
+              <p className="font-mono text-xs uppercase tracking-[0.18em] font-bold text-brand-cyan-dark mb-5">Converse com Bruno</p>
+              <h2 className="page-title text-4xl sm:text-5xl md:text-6xl font-medium tracking-tight leading-[1.03] mb-7">
+                Vamos conversar sobre seu projeto.
+              </h2>
+              <p className="text-lg text-brand-muted leading-relaxed max-w-xl mb-9">
+                A conversa inicial é conduzida diretamente por <strong>Bruno Correa Gomes</strong>. Vamos entender o momento do negócio e identificar oportunidades de evolução na marca, no site e na presença digital.
+              </p>
+
+              <a href="#contact-form-title" className="lg:hidden inline-flex items-center gap-3 mb-9 text-sm font-semibold underline underline-offset-4">Contar sobre meu projeto <ArrowUpRight size={16} aria-hidden="true" /></a>
+
+              <div className="p-6 md:p-7 bg-brand-warm border border-brand-line mb-9">
+                <h2 className="text-sm font-bold uppercase tracking-wider mb-4">Como funciona</h2>
+                <ol className="list-decimal list-inside space-y-3 text-sm text-brand-muted leading-relaxed">
+                  <li><strong className="text-brand-ink">Você envia o contexto:</strong> informe sua prioridade e seus dados de contato.</li>
+                  <li><strong className="text-brand-ink">Leitura preliminar:</strong> analisamos a presença digital e os objetivos informados.</li>
+                  <li><strong className="text-brand-ink">Próximo passo:</strong> Bruno responde pelo e-mail informado para combinar uma conversa, sem compromisso.</li>
+                </ol>
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-6 border-t border-brand-line pt-7 text-sm">
+                <div className="flex items-start gap-3">
+                  <Phone size={18} className="text-brand-cyan-dark shrink-0 mt-0.5" />
+                  <div><span className="font-semibold block mb-1">WhatsApp & telefone</span><a href="tel:+5519992364061" className="text-brand-muted hover:text-brand-ink">+55 (19) 99236-4061</a></div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <Mail size={18} className="text-brand-cyan-dark shrink-0 mt-0.5" />
+                  <div><span className="font-semibold block mb-1">E-mail</span><a href="mailto:orvaliastudio@gmail.com" className="text-brand-muted underline underline-offset-2">orvaliastudio@gmail.com</a></div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <MapPin size={18} className="text-brand-cyan-dark shrink-0 mt-0.5" />
+                  <div><span className="font-semibold block mb-1">Atuação</span><span className="text-brand-muted">Indaiatuba, Campinas e região. Atendimento remoto e presencial mediante agendamento.</span></div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <Clock size={18} className="text-brand-cyan-dark shrink-0 mt-0.5" />
+                  <div><span className="font-semibold block mb-1">Atendimento</span><span className="text-brand-muted">Segunda a sexta, em horário comercial.</span></div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
