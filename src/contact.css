@@ -1,6 +1,6 @@
 .inquiry-panel { background:#f5f4ef; border:1px solid #c2c8c5; padding:clamp(24px,4vw,48px); }
 .inquiry-eyebrow { display:block; font-size:12px; font-weight:700; letter-spacing:.13em; text-transform:uppercase; color:#006a67; margin-bottom:16px; }
-.inquiry-heading h2 { font-size:clamp(26px,3vw,38px); line-height:1.12; letter-spacing:-.04em; }
+.inquiry-heading h1 { font-size:clamp(26px,3vw,38px); line-height:1.12; letter-spacing:-.04em; }
 .inquiry-heading p { font-size:15px; line-height:1.6; color:#3f4a47; margin-top:12px; }
 .inquiry-section { min-width:0; border:0; padding:0; margin:32px 0 0; }
 .inquiry-section legend { float:left; width:100%; display:flex; align-items:center; gap:12px; font-size:16px; font-weight:600; margin-bottom:14px; }
@@ -60,3 +60,12 @@
 .analytics-actions button:last-child { background:#080a0c; color:#f5f4ef; }
 .analytics-choice button:focus-visible { outline:2px solid #006b68; outline-offset:3px; }
 @media(max-width:767px) { .analytics-choice { flex-direction:column; align-items:stretch; gap:18px; padding:20px; } .analytics-actions { display:grid; grid-template-columns:1fr 1fr; } }
+
+/* Commercial journey: mobile-first contact, full context on desktop. */
+.contact-layout { display:grid; grid-template-columns:minmax(0,1fr); align-items:start; gap:32px; }
+#contact-form-title { scroll-margin-top:100px; }
+@media(min-width:1024px) {
+  .contact-layout { grid-template-columns:repeat(2,minmax(0,1fr)); gap:64px; }
+  .contact-information { grid-column:1; grid-row:1; }
+  .contact-form { grid-column:2; grid-row:1; }
+}
