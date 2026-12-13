@@ -22,7 +22,7 @@ export default function Home() {
       <SEO
         title="Consultoria empresarial e comercial sob medida | Orvalia"
         description="Consultoria estratégica e comercial sob medida para melhorar vendas, organizar processos e automatizar rotinas. Indaiatuba, Campinas e todo o Brasil."
-        socialTitle="Orvalia | Estratégia para crescer. Inteligência para evoluir."
+        socialTitle="Orvalia | Consultoria empresarial sob medida"
         socialDescription="Entendemos o que trava sua empresa e desenhamos soluções sob medida para melhorar vendas, processos e produtividade."
         canonical="https://orvalia.com.br/"
         schema={orgSchema}
@@ -51,6 +51,15 @@ export default function Home() {
             </article>
           </div>
           <Link to="/contato/" className="project-detail-link inline-block mt-6">Quero entender o que posso melhorar ↗</Link>
+          <div className="mt-9 pt-6 border-t border-brand-line">
+            <h3 className="text-xl font-semibold mb-4">Cada negócio tem uma realidade diferente.</h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-sm text-brand-muted leading-relaxed">
+              <p><strong className="text-brand-ink block mb-1">Marcenaria</strong>Organizar pedidos, prazos, custos e responsabilidades para reduzir atrasos e acompanhar a produção.</p>
+              <p><strong className="text-brand-ink block mb-1">Empresa de serviços</strong>Estruturar orçamentos e retornos comerciais para não perder oportunidades por falta de acompanhamento.</p>
+              <p><strong className="text-brand-ink block mb-1">Pousada</strong>Facilitar a descoberta do negócio, o atendimento e as solicitações de reserva.</p>
+            </div>
+            <p className="text-xs text-brand-muted mt-4">Exemplos de necessidades e soluções possíveis, não resultados comprovados de projetos anteriores.</p>
+          </div>
         </div>
       </section>
       {/* 4. MÉTODO */}
