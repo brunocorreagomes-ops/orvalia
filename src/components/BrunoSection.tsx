@@ -3,17 +3,17 @@ import { motion } from "framer-motion";
 
 export default function BrunoSection() {
   return (
-    <section id="autoridade" className="py-32 bg-brand-warm text-brand-ink border-t border-brand-line">
+    <section id="autoridade" className="py-12 md:py-20 bg-brand-warm text-brand-ink border-t border-brand-line">
       <div className="container mx-auto px-6">
 
-        <div className="grid grid-cols-1 lg:grid-cols-[0.8fr_1.2fr] gap-16 lg:gap-24 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-[0.8fr_1.2fr] gap-8 lg:gap-16 items-center">
 
           {/* Foto Editorial */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            className="relative bg-[#ced6d0] border border-brand-line aspect-[4/5] max-w-lg mx-auto lg:mx-0 w-full overflow-hidden group"
+            className="relative bg-[#ced6d0] border border-brand-line aspect-[4/5] max-w-[220px] lg:max-w-lg mx-auto lg:mx-0 w-full overflow-hidden group"
           >
             <img
               src="/images/people/bruno-correa-gomes.webp"
@@ -51,7 +51,7 @@ export default function BrunoSection() {
 
             <div className="space-y-6 text-[#475553] text-lg leading-relaxed mb-12">
               <p>
-                À frente da Orvalia está <strong>Bruno Correa Gomes</strong>, com mais de 18 anos de trajetória executiva e comercial no setor financeiro. Essa experiência orienta o planejamento dos projetos e a organização das informações comerciais.
+                À frente da Orvalia está <strong>Bruno Correa Gomes</strong>, com mais de 18 anos de trajetória executiva e comercial no setor financeiro. Essa experiência em gestão e estratégia comercial orienta a consultoria: entender o negócio, identificar prioridades e transformar decisões em ações.
               </p>
               <p>
                 Tem pós-graduação e MBA pela <strong>Fundação Getulio Vargas (FGV)</strong> e certificação <strong>CEA da ANBIMA</strong> (Especialista em Investimentos). Na Orvalia, acompanha o projeto e o contato com cada cliente.
