@@ -20,8 +20,8 @@ export default function Hero() {
               Consultoria estratégica e comercial para empresas
             </h1>
             <h2 className="text-[clamp(2.25rem,9vw,3.75rem)] lg:text-[4.6vw] font-medium leading-[0.96] tracking-tight max-w-[880px] text-brand-ink m-0">
-              Seu negócio precisa crescer. <br className="hidden md:block"/>
-              <span className="text-[#55605d]">Sem complicar sua rotina.</span>
+              Venda melhor. Organize sua empresa. <br className="hidden md:block"/>
+              <span className="text-[#55605d]">Ganhe tempo.</span>
             </h2>
             
             <p className="text-brand-muted text-lg md:text-xl leading-relaxed max-w-[610px] mt-5">
