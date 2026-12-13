@@ -23,9 +23,10 @@ export default function Contato() {
     const value = (name: string) => String(form.get(name) || '');
     const chosenPriority = value('entry.695967425');
     const socialInquiry = chosenPriority === 'Presença digital e redes sociais';
+    const newInquiry = ['Consultoria empresarial e processos', 'Assistentes de IA e automação'].includes(chosenPriority);
     // Keep the accepted Google Form option; record the specific service in the context.
-    const priority = socialInquiry ? 'Diagnóstico completo' : chosenPriority;
-    const context = socialInquiry ? `Interesse: análise da presença digital e conteúdo para redes sociais.\n${value('entry.591864992')}` : value('entry.591864992');
+    const priority = socialInquiry || newInquiry ? 'Diagnóstico completo' : chosenPriority;
+    const context = socialInquiry ? `Interesse: análise da presença digital e conteúdo para redes sociais.\n${value('entry.591864992')}` : newInquiry ? `Interesse: ${chosenPriority}.\n${value('entry.591864992')}` : value('entry.591864992');
     const payload = { name: value('entry.522600955'), email: value('emailAddress'), company: value('entry.607905347'), phone: value('entry.1723222290'), site: value('entry.375472757'), context, priority, website_check: value('website_check') };
     setStatus('sending');
     trackEvent('contact_form_submit', { source_page: '/contato/' });
@@ -45,7 +46,7 @@ export default function Contato() {
     <>
       <SEO
         title="Converse sobre seu projeto | Orvalia Studio"
-        description="Converse com Bruno Correa Gomes sobre marca, site e presença nas buscas. Envie o formulário e receba o retorno por e-mail. Indaiatuba, Campinas e região."
+        description="Converse com Bruno Correa Gomes sobre gestão, processos, marca, presença digital e inteligência artificial. Envie o formulário e receba o retorno por e-mail. Indaiatuba, Campinas e região."
         canonical="https://orvalia.com.br/contato/"
       />
       <section className="min-h-screen pt-28 md:pt-36 pb-20 bg-brand-mineral text-brand-ink">
@@ -57,7 +58,7 @@ export default function Contato() {
                 Vamos conversar sobre seu projeto.
               </h1>
               <p className="text-lg text-brand-muted leading-relaxed max-w-xl mb-9">
-                A conversa inicial é conduzida diretamente por <strong>Bruno Correa Gomes</strong>. Vamos entender o momento do negócio e identificar oportunidades de evolução na marca, no site e na presença digital.
+                A conversa inicial é conduzida diretamente por <strong>Bruno Correa Gomes</strong>. Vamos entender o momento do negócio e identificar oportunidades de evolução na gestão, nos processos, na presença digital ou no uso de tecnologia.
               </p>
 
               <a href="#contact-form-title" className="lg:hidden inline-flex items-center gap-3 mb-9 text-sm font-semibold underline underline-offset-4">Contar sobre meu projeto <ArrowUpRight size={16} aria-hidden="true" /></a>
@@ -66,7 +67,7 @@ export default function Contato() {
                 <h2 className="text-sm font-bold uppercase tracking-wider mb-4">Como funciona</h2>
                 <ol className="list-decimal list-inside space-y-3 text-sm text-brand-muted leading-relaxed">
                   <li><strong className="text-brand-ink">Você envia o contexto:</strong> informe sua prioridade e seus dados de contato.</li>
-                  <li><strong className="text-brand-ink">Leitura preliminar:</strong> analisamos a presença digital e os objetivos informados.</li>
+                  <li><strong className="text-brand-ink">Leitura preliminar:</strong> analisamos o contexto e os objetivos informados.</li>
                   <li><strong className="text-brand-ink">Próximo passo:</strong> Bruno responde pelo e-mail informado para combinar uma conversa, sem compromisso.</li>
                 </ol>
               </div>
@@ -104,6 +105,8 @@ export default function Contato() {
                   <p id="priority-help" className="inquiry-hint">Escolha a prioridade do seu negócio.</p>
                   <div className="inquiry-options" aria-describedby="priority-help">
                     {[
+                      ["Consultoria empresarial e processos", "Strategy · Gestão e processos", "Organizar a operação e estruturar o negócio"],
+                      ["Assistentes de IA e automação", "Intelligence · IA e automação", "Facilitar rotinas e apoiar a equipe"],
                       ["Marca e identidade visual", "Marca e identidade", "Apresentar o valor da sua empresa"],
                       ["Criar ou melhorar o site", "Site estratégico", "Transformar visitas em conversas"],
                       ["Google, SEO e buscas com IA", "Google e buscas com IA", "Ser encontrado por quem procura"],

@@ -13,19 +13,19 @@ export default function Hero() {
           <div className="hero-copy relative z-10">
             <div className="flex items-center gap-3 text-xs tracking-[0.19em] font-bold text-brand-muted mb-8 md:mb-16">
               <span className="block w-2.5 h-2.5 rounded-full bg-[#008a86] border-2 border-[#4fcfc9]"></span>
-              ORVALIA / MARCA, SITE E ESTRATÉGIA
+              ORVALIA / STRATEGY · STUDIO · INTELLIGENCE
             </div>
             
             <h1 className="text-sm md:text-base font-semibold leading-relaxed tracking-tight max-w-[720px] text-brand-muted mb-5">
-              Identidade visual e criação de sites em Indaiatuba e Campinas
+              Consultoria empresarial, presença digital e IA aplicada a negócios
             </h1>
             <h2 className="text-[clamp(2.25rem,10vw,3.75rem)] lg:text-[5.5vw] font-medium leading-[0.96] tracking-tight max-w-[880px] text-brand-ink m-0">
-              Seu negócio vale <br className="hidden md:block"/>
-              <span className="text-[#55605d]">mais do que parece.</span>
+              Estratégia para crescer. <br className="hidden md:block"/>
+              <span className="text-[#55605d]">Inteligência para evoluir.</span>
             </h2>
             
             <p className="text-brand-muted text-lg md:text-xl leading-relaxed max-w-[610px] mt-8">
-              Quem recebe uma indicação também pesquisa antes de entrar em contato. Organizamos sua marca, seu site e seus serviços para que essa pessoa entenda seu trabalho e saiba como falar com você.
+              Ajudamos empresas a organizar sua gestão, fortalecer sua presença no mercado e transformar rotinas com tecnologia. Do diagnóstico à execução, com soluções proporcionais ao momento do negócio.
             </p>
             
             <div className="flex flex-col sm:flex-row flex-wrap items-start sm:items-center gap-6 mt-10">
@@ -36,10 +36,10 @@ export default function Hero() {
                 Conversar sobre meu projeto <ArrowUpRight size={16} className="text-brand-cyan" />
               </Link>
               <a 
-                href="#cases" 
+                href="#areas" 
                 className="inline-flex items-center gap-3 text-brand-ink text-sm font-semibold border-b border-[#7d8683] pb-1 hover:border-brand-ink transition-all"
               >
-                Conhecer os projetos ↘
+                Conhecer as três áreas ↘
               </a>
             </div>
 
@@ -47,7 +47,7 @@ export default function Hero() {
 
             <div className="flex flex-wrap justify-between items-center gap-4 max-w-[640px] border-t border-[#bec4bf] pt-4 mt-16 md:mt-24 text-xs text-brand-muted tracking-widest uppercase">
               <span>Indaiatuba · Campinas · Brasil</span>
-              <span>Tornar seu valor visível.</span>
+              <span>Estratégia que vira execução.</span>
             </div>
           </div>
 

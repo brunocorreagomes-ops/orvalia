@@ -13,7 +13,7 @@ export default function Footer() {
               <OrvaliaLogo theme="dark" className="w-40 md:w-44 mb-6" />
             </Link>
             <p className="text-[#a9b8b3] text-sm max-w-sm leading-relaxed">
-              Identidade visual, sites e conteúdo para apresentar sua empresa e facilitar o contato.
+              Consultoria empresarial, marca, presença digital e inteligência artificial aplicada a negócios.
             </p>
             <address className="footer-contact not-italic mt-6 text-sm text-[#b8c8c1] leading-relaxed">
               <p>{studioProfile.name} · Indaiatuba, SP</p>
@@ -27,6 +27,7 @@ export default function Footer() {
             <div>
               <h4 className="font-mono text-xs font-bold uppercase tracking-widest text-brand-cyan mb-5">Estúdio</h4>
               <ul className="space-y-4 text-sm text-[#8b9f99]">
+                <li><a href="/#strategy" className="hover:text-white transition-colors">Strategy · Consultoria empresarial</a></li>
                 <li><Link to="/portfolio/" className="hover:text-white transition-colors">Trabalhos</Link></li>
                 <li><Link to="/sobre/" className="hover:text-white transition-colors">Quem está à frente</Link></li>
                 <li><Link to="/branding/" className="hover:text-white transition-colors">Marca e identidade</Link></li>

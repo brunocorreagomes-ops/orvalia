@@ -39,13 +39,13 @@ export default function BrunoSection() {
             </div>
 
             <h2 className="text-4xl md:text-6xl font-sans font-medium tracking-tight leading-[1.05] mb-8">
-              Estratégia comercial <br className="hidden md:block" />
-              <span className="italic font-serif font-light text-[#55605D]">antes do layout.</span>
+              O negócio vem <br className="hidden md:block" />
+              <span className="italic font-serif font-light text-[#55605D]">antes da solução.</span>
             </h2>
 
             <div className="border-l-2 border-brand-cyan-dark pl-6 my-10">
               <p className="text-xl md:text-2xl font-serif italic text-brand-ink leading-relaxed">
-                “Antes de desenhar o site, quero entender o que sua empresa vende, como atende e o que o cliente precisa saber para contratar.”
+                Antes de propor uma solução, buscamos entender como sua empresa opera, vende e onde precisa evoluir.
               </p>
             </div>
 
@@ -60,7 +60,7 @@ export default function BrunoSection() {
 
             <dl className="studio-facts">
               <div><dt>Quem conduz</dt><dd>{studioProfile.founder}, fundador da {studioProfile.name}.</dd></div>
-              <div><dt>O que fazemos</dt><dd>Estratégia de marca, identidade visual, sites, análise da presença digital, buscas e conteúdo para redes sociais.</dd></div>
+              <div><dt>O que fazemos</dt><dd>Consultoria empresarial, estratégia comercial, processos, marca, presença digital e inteligência artificial aplicada.</dd></div>
               <div><dt>Onde atendemos</dt><dd>Base em {studioProfile.base}. Campinas e região, com projetos a distância para o Brasil.</dd></div>
               <div><dt>Como falar</dt><dd><a href={`mailto:${studioProfile.email}`}>{studioProfile.email}</a>{" · "}<a href={`tel:${studioProfile.telephone}`}>{studioProfile.telephoneDisplay}</a></dd></div>
             </dl>
