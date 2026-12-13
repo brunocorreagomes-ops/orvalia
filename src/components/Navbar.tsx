@@ -4,11 +4,10 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import OrvaliaLogo from "./OrvaliaLogo";
 
 const navLinks = [
-  { label: "Strategy", href: "/#strategy", route: false },
-  { label: "Studio", href: "/#studio", route: false },
-  { label: "Intelligence", href: "/intelligence/", route: false },
+  { label: "O que resolvemos", href: "/#areas", route: false },
+  { label: "Soluções", href: "/#formas-trabalhar", route: false },
   { label: "Trabalhos", href: "/portfolio", route: true },
-  { label: "Método", href: "/#metodo", route: false },
+  { label: "Como funciona", href: "/#metodo", route: false },
   { label: "Artigos", href: "/blog", route: true },
   { label: "Contato", href: "/contato", route: true },
 ];

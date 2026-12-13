@@ -55,10 +55,10 @@ export default function Contato() {
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.18em] font-bold text-brand-cyan-dark mb-5">Converse com Bruno</p>
               <h1 className="page-title text-4xl sm:text-5xl md:text-6xl font-medium tracking-tight leading-[1.03] mb-7">
-                Vamos conversar sobre seu projeto.
+                Vamos entender o que sua empresa precisa.
               </h1>
               <p className="text-lg text-brand-muted leading-relaxed max-w-xl mb-9">
-                A conversa inicial é conduzida diretamente por <strong>Bruno Correa Gomes</strong>. Vamos entender o momento do negócio e identificar oportunidades de evolução na gestão, nos processos, na presença digital ou no uso de tecnologia.
+                A conversa inicial é conduzida diretamente por <strong>Bruno Correa Gomes</strong>. Conte o que está dificultando suas vendas, sua gestão ou a rotina da equipe. A partir disso, avaliamos uma solução sob medida para o seu negócio.
               </p>
 
               <a href="#contact-form-title" className="lg:hidden inline-flex items-center gap-3 mb-9 text-sm font-semibold underline underline-offset-4">Contar sobre meu projeto <ArrowUpRight size={16} aria-hidden="true" /></a>
@@ -102,16 +102,16 @@ export default function Contato() {
                 <div className="inquiry-honeypot" aria-hidden="true"><label>Deixe este campo vazio<input name="website_check" tabIndex={-1} autoComplete="off" /></label></div>
                 <fieldset className="inquiry-section">
                   <legend><span>01</span> Seu momento</legend>
-                  <p id="priority-help" className="inquiry-hint">Escolha a prioridade do seu negócio.</p>
+                  <p id="priority-help" className="inquiry-hint">Escolha o que mais precisa melhorar.</p>
                   <div className="inquiry-options" aria-describedby="priority-help">
                     {[
-                      ["Consultoria empresarial e processos", "Strategy · Gestão e processos", "Organizar a operação e estruturar o negócio"],
-                      ["Assistentes de IA e automação", "Intelligence · IA e automação", "Facilitar rotinas e apoiar a equipe"],
+                      ["Consultoria empresarial e processos", "Organizar a empresa e melhorar a gestão", "Organizar a operação e estruturar o negócio"],
+                      ["Assistentes de IA e automação", "Reduzir tarefas manuais e repetitivas", "Facilitar rotinas e apoiar a equipe"],
                       ["Marca e identidade visual", "Marca e identidade", "Apresentar o valor da sua empresa"],
                       ["Criar ou melhorar o site", "Site estratégico", "Transformar visitas em conversas"],
                       ["Google, SEO e buscas com IA", "Google e buscas com IA", "Ser encontrado por quem procura"],
                       ["Presença digital e redes sociais", "Redes sociais e conteúdo", "Análise, posts para feed e vídeos para stories"],
-                      ["Diagnóstico completo", "Quero uma orientação", "Entender por onde começar"],
+                      ["Diagnóstico completo", "Ainda não sei por onde começar", "Entender por onde começar"],
                     ].map(([value, title, hint]) => (
                       <label key={value} className="inquiry-option">
                         <input type="radio" name="entry.695967425" value={value} required />

@@ -18,10 +18,10 @@ function SituationArt({ index }: { index: number }) {
 export default function FormasTrabalhar() {
   return <section id="formas-trabalhar" className="situations-section">
     <div className="container mx-auto px-6">
-      <div className="situations-heading"><div><p className="editorial-label">02 / O que fazemos</p><h2>Marca, site e presença digital.<br/><span>O que sua empresa precisa agora?</span></h2></div><p>Quatro frentes de trabalho, com escopo definido de acordo com o negócio. Conheça as entregas de cada uma.</p></div>
+      <div className="situations-heading"><div><p className="editorial-label">02 / O que fazemos</p><h2>Serviços de marca, sites e marketing</h2></div><p>Conheça as entregas de cada serviço.</p></div>
       <div className="situations-grid">{offers.map((offer,i)=><article className="situation-card" key={offer.title}>
         <div className="situation-top"><span>0{i+1}</span><span>{['Logotipo e identidade visual','Criação de sites e páginas','Análise, feed e stories','Google e buscas com IA'][i]}</span></div>
-        <SituationArt index={i}/>
+        <div className="hidden md:block"><SituationArt index={i}/></div>
         <h3>{offer.title}</h3><p className="situation-description">{offer.desc}</p>
 
         <ul>{offer.outputs.map(output=><li key={output}>{output}</li>)}</ul>
