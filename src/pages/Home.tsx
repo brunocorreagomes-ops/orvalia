@@ -2,10 +2,8 @@ import { Link } from "react-router-dom";
 import { homeFaqs, studioProfile } from "../data/studio";
 import SEO from "../components/SEO";
 import Hero from "../components/Hero";
-import Projects from "../components/Projects";
-import FormasTrabalhar from "../components/FormasTrabalhar";
+import { projects } from "../data/projects";
 import BrunoSection from "../components/BrunoSection";
-import PosicionamentoLocal from "../components/PosicionamentoLocal";
 import CTA from "../components/CTA";
 
 const orgSchema = {
@@ -22,10 +20,10 @@ export default function Home() {
   return (
     <>
       <SEO
-        title="Consultoria empresarial, marketing e inteligência artificial | Orvalia"
-        description="Consultoria empresarial, processos, branding, sites e assistentes de IA personalizados em Indaiatuba, Campinas e em todo o Brasil."
+        title="Consultoria empresarial e comercial sob medida | Orvalia"
+        description="Consultoria estratégica e comercial sob medida para melhorar vendas, organizar processos e automatizar rotinas. Indaiatuba, Campinas e todo o Brasil."
         socialTitle="Orvalia | Estratégia para crescer. Inteligência para evoluir."
-        socialDescription="Três frentes integradas: consultoria empresarial, marca e presença digital, inteligência artificial aplicada aos negócios."
+        socialDescription="Entendemos o que trava sua empresa e desenhamos soluções sob medida para melhorar vendas, processos e produtividade."
         canonical="https://orvalia.com.br/"
         schema={orgSchema}
       />
@@ -33,67 +31,37 @@ export default function Home() {
       <Hero />
       <section id="areas" className="scroll-mt-28 py-12 md:py-20 bg-brand-warm border-t border-brand-line">
         <div className="container mx-auto px-6">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] font-bold text-brand-cyan-dark mb-5">01 / O que resolvemos</p>
-          <h2 className="text-4xl md:text-6xl font-medium tracking-tight leading-tight max-w-4xl">Qual é o problema da sua empresa hoje?</h2>
-          <p className="mt-4 mb-7 max-w-3xl text-lg text-brand-muted leading-relaxed">Escolha o que precisa melhorar. Não é necessário contratar um pacote completo.</p>
-          <div className="grid grid-cols-1 lg:grid-cols-3 border border-brand-line divide-y lg:divide-y-0 lg:divide-x divide-brand-line">
-            <article id="strategy" className="scroll-mt-28 p-6 md:p-9 flex flex-col gap-5">
-              <span className="font-mono text-xs font-bold text-brand-cyan-dark tracking-widest">01 / ORVALIA STRATEGY</span>
-              <h3 className="text-3xl font-medium tracking-tight">Minha empresa depende de mim para tudo.</h3>
-              <p className="text-brand-muted leading-relaxed">Organizamos a operação para você saber o que precisa ser feito, quem faz e quando.</p>
-              <ul className="space-y-3 text-sm leading-relaxed list-disc pl-5">
-                <li>Planejamento e organização da empresa</li>
-                <li>Pedidos, prazos e responsabilidades definidos</li>
-                <li>Controle de custos, vendas e resultados</li>
-                <li>Organização de acordos comerciais, com validação jurídica por advogado</li>
-              </ul>
-              <Link to="/contato/" className="project-detail-link mt-auto self-start">Quero organizar minha empresa ↗</Link>
+          <p className="font-mono text-xs uppercase tracking-widest font-bold text-brand-cyan-dark mb-4">O que ajudamos a resolver</p>
+          <h2 className="text-3xl md:text-5xl font-medium tracking-tight max-w-4xl">Sua empresa enfrenta algum desses problemas?</h2>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 mt-7">
+            <article id="strategy" className="scroll-mt-28 p-5 md:p-7 border border-brand-line">
+              <h3 className="text-2xl font-medium tracking-tight mb-3">Tudo depende de mim.</h3>
+              <p className="text-brand-muted leading-relaxed">Pedidos atrasados, falta de controle, responsabilidades indefinidas e decisões sem informação.</p>
+              <p className="font-semibold mt-4 text-brand-ink">O que buscamos melhorar:</p><p className="mt-1 text-brand-muted">Processos claros, prazos, responsabilidades e controle de custos e resultados.</p>
             </article>
-            <article id="studio" className="scroll-mt-28 p-6 md:p-9 flex flex-col gap-5">
-              <span className="font-mono text-xs font-bold text-brand-cyan-dark tracking-widest">02 / ORVALIA STUDIO</span>
-              <span id="gap-percepcao" className="scroll-mt-28" /><h3 className="text-3xl font-medium tracking-tight">Preciso atrair mais clientes.</h3>
-              <p className="text-brand-muted leading-relaxed">Identidade visual e criação de sites em Indaiatuba e Campinas para apresentar melhor seu trabalho e facilitar novos contatos.</p>
-              <ul className="space-y-3 text-sm leading-relaxed">
-                <li><Link className="project-detail-link" to="/branding/">Marca e identidade ↗</Link></li>
-                <li><Link className="project-detail-link" to="/sites/">Sites estratégicos ↗</Link></li>
-                <li><Link className="project-detail-link" to="/seo-geo/">Ser encontrado no Google e nas buscas com IA ↗</Link></li>
-                <li><Link className="project-detail-link" to="/redes-sociais/">Redes sociais e conteúdo ↗</Link></li>
-              </ul>
-              <Link to="/portfolio/" className="project-detail-link mt-auto self-start">Conhecer nossos trabalhos ↗</Link>
+            <article className="p-5 md:p-7 border border-brand-line">
+              <h3 className="text-2xl font-medium tracking-tight mb-3">Vendo menos do que poderia.</h3>
+              <p className="text-brand-muted leading-relaxed">Orçamentos sem retorno, clientes que não chegam e uma oferta que não comunica seu valor.</p>
+              <p className="font-semibold mt-4 text-brand-ink">O que buscamos melhorar:</p><p className="mt-1 text-brand-muted">Captação, acompanhamento comercial, posicionamento e conversão de oportunidades.</p>
             </article>
-            <article className="p-6 md:p-9 flex flex-col gap-5 bg-brand-ink text-brand-warm">
-              <span className="font-mono text-xs font-bold text-brand-cyan tracking-widest">03 / ORVALIA INTELLIGENCE</span>
-              <h3 className="text-3xl font-medium tracking-tight">Perco tempo com tarefas repetitivas.</h3>
-              <p className="text-[#b1bdb8] leading-relaxed">Criamos assistentes de IA personalizados para ajudar sua equipe a atender, organizar informações e executar rotinas.</p>
-              <ul className="space-y-3 text-sm leading-relaxed list-disc pl-5">
-                <li>Responder dúvidas e organizar pedidos de orçamento</li>
-                <li>Encontrar informações sem depender de alguém</li>
-                <li>Preparar propostas e acompanhar tarefas</li>
-                <li>Acompanhar indicadores e identificar pendências</li>
-              </ul>
-              <a href="/intelligence/" className="mt-auto self-start text-brand-cyan font-semibold underline underline-offset-4">Ver exemplos de automação ↗</a>
+            <article className="p-5 md:p-7 border border-brand-line">
+              <h3 className="text-2xl font-medium tracking-tight mb-3">Minha equipe perde tempo.</h3>
+              <p className="text-brand-muted leading-relaxed">Perguntas repetidas, cadastros manuais e informações espalhadas em mensagens e planilhas.</p>
+              <p className="font-semibold mt-4 text-brand-ink">O que buscamos melhorar:</p><p className="mt-1 text-brand-muted">Rotinas mais simples, informações acessíveis e automação com supervisão humana.</p>
             </article>
           </div>
+          <Link to="/contato/" className="project-detail-link inline-block mt-6">Quero entender o que posso melhorar ↗</Link>
         </div>
       </section>
-      <FormasTrabalhar />
-      <nav className="container mx-auto px-6 py-7 flex flex-wrap gap-x-10 gap-y-3" aria-label="Planeje seu investimento">
-        <Link className="project-detail-link" to="/blog/identidade-visual-precos/">O que define o custo de uma identidade visual ↗</Link>
-        <Link className="project-detail-link" to="/blog/quanto-custa-site-indaiatuba/">Como comparar propostas de sites ↗</Link>
-      </nav>
-
-      {/* Projetos */}
-      <Projects />
-
       {/* 4. MÉTODO */}
       <section id="metodo" className="scroll-mt-28 py-12 md:py-20 bg-brand-warm border-t border-brand-line">
         <div className="container mx-auto px-6">
           <h2 className="text-3xl md:text-5xl font-medium tracking-tight mb-8">Como funciona na prática</h2>
           <ol className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
-              ["01", "Você conta o problema", "Conversamos sobre sua empresa, suas prioridades e o que está tomando seu tempo."],
-              ["02", "Definimos a solução", "Você recebe uma proposta com entregas, valores e prazos antes de contratar."],
-              ["03", "Colocamos em prática", "Implementamos o que foi combinado e acompanhamos os resultados definidos no projeto."]
+              ["01", "Você conta o problema", "Entendemos seu segmento, equipe, clientes, números e prioridades. Não existe uma solução igual para todos."],
+              ["02", "Definimos a solução", "Identificamos causas, priorizamos ações e definimos entregas, indicadores, valores e prazos com você."],
+              ["03", "Colocamos em prática", "Executamos o plano com sua equipe e acompanhamos os indicadores acordados, ajustando quando necessário."]
             ].map(([number,title,description]) => <li key={number} className="border-t border-brand-line pt-5"><span className="font-mono text-xs text-brand-cyan-dark">{number}</span><h3 className="text-xl font-semibold mt-2 mb-2">{title}</h3><p className="text-brand-muted leading-relaxed">{description}</p></li>)}
           </ol>
           <Link to="/contato/" className="project-detail-link inline-block mt-8">Conversar sobre meu negócio ↗</Link>
@@ -101,14 +69,38 @@ export default function Home() {
       </section>
 
 
+      <section id="formas-trabalhar" className="scroll-mt-28 py-12 md:py-20 bg-brand-ink text-brand-warm">
+        <div className="container mx-auto px-6">
+          <h2 className="text-3xl md:text-5xl font-medium tracking-tight">Uma consultoria. As soluções que seu negócio precisa.</h2>
+          <p className="text-[#b1bdb8] max-w-3xl mt-4 leading-relaxed">A estratégia orienta tudo. Se a prioridade for vender, organizamos o comercial. Se for operar melhor, estruturamos processos. Quando fizer sentido, desenvolvemos marca, site, conteúdo ou tecnologia.</p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+            <div className="border-t border-[#56615d] pt-4"><h3 className="text-xl font-semibold mb-2">Gestão e estratégia comercial</h3><p className="text-[#b1bdb8] text-sm leading-relaxed">Planejamento, organização da operação, indicadores, processos de vendas e apoio à estruturação de acordos comerciais, com validação jurídica por advogado.</p></div>
+            <div id="studio" className="scroll-mt-28 border-t border-[#56615d] pt-4"><span id="gap-percepcao" className="scroll-mt-28"/><h3 className="text-xl font-semibold mb-2">Marca, marketing e presença digital</h3><p className="text-[#b1bdb8] text-sm leading-relaxed mb-3">Identidade visual e criação de sites em Indaiatuba e Campinas, conforme as necessidades comerciais.</p><div className="flex flex-wrap gap-x-4 gap-y-2 text-sm underline underline-offset-4"><Link to="/branding/">Identidade visual</Link><Link to="/sites/">Sites</Link><Link to="/seo-geo/">Google e buscas com IA</Link><Link to="/redes-sociais/">Redes sociais</Link></div></div>
+            <div className="border-t border-[#56615d] pt-4"><h3 className="text-xl font-semibold mb-2">Assistentes de IA e automação</h3><p className="text-[#b1bdb8] text-sm leading-relaxed mb-3">Atendimento, orçamentos, consulta a documentos e organização de tarefas com soluções personalizadas.</p><a href="/intelligence/" className="text-brand-cyan underline underline-offset-4 text-sm">Ver exemplos de aplicação ↗</a></div>
+          </div>
+          <p className="text-[#b1bdb8] text-sm mt-7">Também atendemos demandas pontuais, sem obrigatoriedade de contratar uma consultoria completa.</p>
+        </div>
+      </section>
+
+      <section id="cases" className="scroll-mt-28 py-12 md:py-20 bg-brand-warm border-t border-brand-line">
+        <div className="container mx-auto px-6">
+          <h2 className="text-3xl md:text-5xl font-medium tracking-tight">Conheça trabalhos já realizados</h2>
+          <p className="text-brand-muted mt-3 mb-6">Projetos de marca e presença digital desenvolvidos para clientes reais.</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {projects.map(project => <Link key={project.slug} to={`/portfolio/${project.slug}/`} className="border border-brand-line p-4 flex items-center justify-between gap-4 hover:bg-brand-mineral"><span><strong className="block">{project.client}</strong><span className="text-sm text-brand-muted">{project.category}</span></span><span aria-hidden="true">↗</span></Link>)}
+          </div>
+          <Link to="/portfolio/" className="project-detail-link inline-block mt-6">Ver portfólio completo ↗</Link>
+          <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-brand-muted"><Link className="underline" to="/blog/identidade-visual-precos/">Investimento em identidade visual</Link><Link className="underline" to="/blog/quanto-custa-site-indaiatuba/">Investimento em sites</Link></div>
+        </div>
+      </section>
       {/* 6. BRUNO / VISÃO ESTRATÉGICA E COMERCIAL */}
       <BrunoSection />
 
       {/* 7. PRESENÇA REGIONAL / INDAIATUBA */}
-      <PosicionamentoLocal />
+      <section id="regional" className="scroll-mt-28 py-8 bg-brand-warm border-t border-brand-line"><div className="container mx-auto px-6"><p className="text-brand-muted">Base em Indaiatuba, SP. Atendimento a Campinas e região e projetos remotos em todo o Brasil.</p></div></section>
 
       {/* FAQ visível e alinhado ao schema da página */}
-      <section className="py-20 md:py-28 bg-brand-mineral text-brand-ink border-t border-brand-line">
+      <section className="py-12 md:py-20 bg-brand-mineral text-brand-ink border-t border-brand-line">
         <div className="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
           <div className="lg:col-span-4">
             <p className="font-mono text-xs uppercase tracking-[0.2em] font-bold text-brand-cyan-dark mb-5">07 / Perguntas frequentes</p>
