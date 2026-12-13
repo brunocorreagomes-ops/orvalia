@@ -4,10 +4,9 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import OrvaliaLogo from "./OrvaliaLogo";
 
 const navLinks = [
-  { label: "Marca e identidade", href: "/branding", route: true },
-  { label: "Sites estratégicos", href: "/sites", route: true },
-  { label: "Google e buscas com IA", href: "/seo-geo", route: true },
-  { label: "Redes sociais", href: "/redes-sociais", route: true },
+  { label: "Strategy", href: "/#strategy", route: false },
+  { label: "Studio", href: "/#studio", route: false },
+  { label: "Intelligence", href: "/intelligence/", route: false },
   { label: "Trabalhos", href: "/portfolio", route: true },
   { label: "Método", href: "/#metodo", route: false },
   { label: "Artigos", href: "/blog", route: true },
@@ -84,7 +83,7 @@ export default function Navbar() {
       <nav aria-label="Navegação principal" className="container mx-auto px-6 h-[76px] md:h-[88px] flex items-center justify-between">
         <Link
           to="/"
-          aria-label="Orvalia Studio — página inicial"
+          aria-label="Orvalia — página inicial"
           onClick={() => setMobileMenuOpen(false)}
           className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-cyan-dark"
         >
