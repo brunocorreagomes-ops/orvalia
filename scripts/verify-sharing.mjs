@@ -34,7 +34,7 @@ for(const file of files){
  assert.equal(value('og:image:width'),'1200');assert.equal(value('og:image:height'),'630');
  assert.equal(value('og:image:secure_url'),value('og:image'));assert.equal(value('twitter:image'),value('og:image'));
  assert.equal(value('og:image:type'),local.endsWith('.png')?'image/png':'image/jpeg');
- if(file==='index.html') assert(value('og:title').includes('Seu negócio vale mais do que parece.'));
+ if(file==='index.html') assert(value('og:title').includes('Estratégia para crescer. Inteligência para evoluir.'));
  if(file==='sobre/index.html') assert(value('og:title').includes('Sobre'));
  if(file==='portfolio/index.html') assert(value('og:title').includes('Portfólio'));
  if(html.includes('class="article-page"')) assert(image.pathname.startsWith('/blog/capas/'));
