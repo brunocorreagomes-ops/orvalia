@@ -12,6 +12,10 @@ const legacyArticleRoutes = new Set(articleRoutes.map(article => article.slug.re
 
 const routesToPrerender = [
   '/',
+  '/consultoria-comercial/',
+  '/gestao-empresarial/',
+  '/marketing-digital/',
+  '/automacao-empresarial/',
   '/branding/',
   '/sites/',
   '/seo-geo/',

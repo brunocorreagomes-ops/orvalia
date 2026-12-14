@@ -1,61 +1,33 @@
 import { Link } from "react-router-dom";
-import DewPointScene from "./DewPointScene";
+import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 
 export default function Hero() {
-  return (
-    <section data-contact-hero className="hero-opening relative bg-brand-mineral text-brand-ink isolate overflow-hidden">
-      <div className="relative lg:min-h-[78svh] flex items-center px-6 md:px-10 lg:px-16 pt-28 pb-10 lg:pb-12">
-        
-        <div className="w-full max-w-[1550px] mx-auto">
-          
-          {/* Coluna Esquerda: Narrativa Editorial */}
-          <div className="hero-copy relative z-10">
-            <div className="flex items-center gap-3 text-xs tracking-[0.19em] font-bold text-brand-muted mb-4 md:mb-8">
-              <span className="block w-2.5 h-2.5 rounded-full bg-[#008a86] border-2 border-[#4fcfc9]"></span>
-              ORVALIA / CONSULTORIA SOB MEDIDA
-            </div>
-            
-            <h1 className="text-sm md:text-base font-semibold leading-relaxed tracking-tight max-w-[720px] text-brand-muted mb-5">
-              Consultoria estratégica e comercial para empresas
-            </h1>
-            <h2 className="text-[clamp(2.25rem,9vw,3.75rem)] lg:text-[4.6vw] font-medium leading-[0.96] tracking-tight max-w-[880px] text-brand-ink m-0">
-              Venda melhor. Organize sua empresa. <br className="hidden md:block"/>
-              <span className="text-[#55605d]">Ganhe tempo.</span>
-            </h2>
-            
-            <p className="text-brand-muted text-lg md:text-xl leading-relaxed max-w-[610px] mt-5">
-              Identificamos o que trava sua empresa e desenvolvemos soluções sob medida para melhorar vendas, organizar processos e liberar seu tempo. Da estratégia à execução.
-            </p>
-            
-            <div className="flex flex-col sm:flex-row flex-wrap items-start sm:items-center gap-4 mt-6">
-              <a
-                href="https://wa.me/5519992364061?text=Ol%C3%A1%2C%20Bruno!%20Quero%20melhorar%20minha%20empresa."
-                target="_blank" rel="noopener noreferrer" data-analytics-event="whatsapp_floating_click" data-analytics-page="/"
-                className="inline-flex items-center justify-between gap-3 px-5 sm:px-6 py-4 bg-brand-ink text-brand-warm border border-brand-ink text-sm font-semibold w-full sm:w-auto min-w-0 hover:bg-[#2c4141] hover:-translate-y-0.5 transition-all"
-              >
-                Conversar sobre minha empresa <ArrowUpRight size={16} className="text-brand-cyan" />
-              </a>
-              <a 
-                href="#areas" 
-                className="inline-flex items-center gap-3 text-brand-ink text-sm font-semibold border-b border-[#7d8683] pb-1 hover:border-brand-ink transition-all"
-              >
-                Ver o que resolvemos ↘
-              </a>
-            </div>
-
-            <p className="hero-contact-note">Conversa inicial sem compromisso. Prefere e-mail? <Link to="/contato/" className="underline underline-offset-2">Você preenche um formulário curto. Bruno analisa e responde pelo e-mail informado.</Link></p>
-
-            <div className="flex flex-wrap justify-between items-center gap-4 max-w-[640px] border-t border-[#bec4bf] pt-4 mt-6 md:mt-10 text-xs text-brand-muted tracking-widest uppercase">
-              <span>Indaiatuba · Campinas · Brasil</span>
-              <span>Atendimento direto com Bruno</span>
-            </div>
-          </div>
-
-
+  const [active, setActive] = useState(false);
+  return <section data-contact-hero className="orv-opening bg-brand-mineral text-brand-ink">
+    <div className="container mx-auto px-6 orv-opening-grid">
+      <div className="orv-opening-copy">
+        <h1>Consultoria estratégica e comercial para empresas</h1>
+        <p className="orv-display">Seu negócio pode ir <em>mais longe.</em></p>
+        <p className="orv-intro">Ajudamos você a vender melhor, organizar sua empresa e ganhar tempo. Entendemos sua realidade e construímos a solução com você, do planejamento à prática.</p>
+        <div className="orv-actions">
+          <a className="orv-primary" href="https://wa.me/5519992364061?text=Ol%C3%A1%2C%20Bruno!%20Quero%20melhorar%20minha%20empresa." target="_blank" rel="noopener noreferrer" data-analytics-event="whatsapp_floating_click" data-analytics-location="hero">Conversar sem compromisso <ArrowUpRight size={19}/></a>
+          <a className="orv-text-link" href="#areas">Veja como podemos ajudar ↓</a>
         </div>
+        <p className="orv-note">Atendimento direto com Bruno. <Link to="/contato/">Prefere escrever? Você preenche um formulário curto. Bruno analisa e responde pelo e-mail informado.</Link></p>
       </div>
-      <div className="hidden lg:block"><DewPointScene /></div>
-    </section>
-  );
+      <div className="orv-art" data-active={active}>
+        <button type="button" className="orv-art-button" aria-pressed={active} aria-label="Alternar composição visual da Orvalia" onClick={()=>setActive(v=>!v)}>
+          <svg viewBox="0 0 360 320" aria-hidden="true" className="orv-art-svg">
+            <path d="M24 268 L24 48 L136 48 L136 178 L244 178 L244 48 L336 48" fill="none" stroke="currentColor" strokeWidth="1"/>
+            <path className="orv-art-path" d="M24 268 L136 156 L244 156 L336 48" fill="none" stroke="#006a67" strokeWidth="3"/>
+            <circle className="orv-art-point" cx="244" cy="156" r="8" fill="#006a67"/>
+            <path d="M24 284 H336 M24 278 V290 M336 278 V290" stroke="currentColor" opacity=".4"/>
+          </svg>
+          <span className="orv-art-caption">Um caminho próprio para cada negócio.</span>
+        </button>
+      </div>
+    </div>
+    <div className="container mx-auto px-6"><div className="orv-opening-foot">Indaiatuba e região <span>Atendimento em todo o Brasil</span></div></div>
+  </section>;
 }
