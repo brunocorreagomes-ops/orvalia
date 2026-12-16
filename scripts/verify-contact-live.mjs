@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+const endpoint='https://orvalia-contact-api.plasmaframe.chatgpt.site/api/contact';
+const origin='https://orvalia.com.br';
+const preflight=await fetch(endpoint,{method:'OPTIONS',headers:{Origin:origin,'Access-Control-Request-Method':'POST','Access-Control-Request-Headers':'content-type'},signal:AbortSignal.timeout(15000)});
+assert.equal(preflight.status,204);
+assert.equal(preflight.headers.get('access-control-allow-origin'),origin);
+const response=await fetch(endpoint,{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({name:'TESTE INTERNO — HOMOLOGAÇÃO',company:'Orvalia Studio',email:'orvaliastudio@gmail.com',priority:'Diagnóstico completo',context:'Teste técnico de entrega de formulário. Não é uma oportunidade comercial. Não responder.'}),signal:AbortSignal.timeout(35000)});
+const result=await response.json();
+console.log('Live contact receipt:',JSON.stringify({status:response.status,ok:result.ok,requestId:result.requestId||null,code:result.code||null}));
+assert.equal(response.status,200);
+assert.equal(result.ok,true);
+assert.equal(typeof result.requestId,'string');

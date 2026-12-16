@@ -33,6 +33,12 @@ jobs:
         run: |
           npm run preview -- --host 127.0.0.1 --port 4173 > /tmp/orvalia-preview.log 2>&1 &
           node scripts/verify-mobile.mjs
+          node scripts/verify-final.mjs
+      - name: Verificar entrega real de um contato de homologação
+        if: github.event_name == 'push' && github.ref == 'refs/heads/feature/orvalia-comercial-editorial-20261214'
+        run: node scripts/verify-contact-live.mjs
+      - name: Relatório de vulnerabilidades de produção
+        run: npm audit --omit=dev --json > validation-screenshots/audit-production.json || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
