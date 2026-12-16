@@ -7,8 +7,8 @@ export default function Hero() {
   return <section data-contact-hero className="orv-opening bg-brand-mineral text-brand-ink">
     <div className="container mx-auto px-6 orv-opening-grid">
       <div className="orv-opening-copy">
-        <h1>Consultoria estratégica e comercial para empresas</h1>
-        <p className="orv-display">Seu negócio pode ir <em>mais longe.</em></p>
+        <p className="orv-opening-label">Consultoria estratégica e comercial para empresas</p>
+        <h1 className="orv-display">Seu negócio pode ir <em>mais longe.</em></h1>
         <p className="orv-intro">Ajudamos você a vender melhor, organizar sua empresa e ganhar tempo. Entendemos sua realidade e construímos a solução com você, do planejamento à prática.</p>
         <div className="orv-actions">
           <a className="orv-primary" href="https://wa.me/5519992364061?text=Ol%C3%A1%2C%20Bruno!%20Quero%20melhorar%20minha%20empresa." target="_blank" rel="noopener noreferrer" data-analytics-event="whatsapp_floating_click" data-analytics-location="hero">Conversar sem compromisso <ArrowUpRight size={19}/></a>

@@ -25,22 +25,25 @@ export default function Footer() {
           
           <div className="flex flex-col sm:flex-row gap-12 md:gap-20">
             <div>
-              <h4 className="font-mono text-xs font-bold uppercase tracking-widest text-brand-cyan mb-5">Estúdio</h4>
+              <h4 className="font-mono text-xs font-bold uppercase tracking-widest text-brand-cyan mb-5">Serviços</h4>
               <ul className="space-y-4 text-sm text-[#8b9f99]">
-                <li><a href="/#strategy" className="hover:text-white transition-colors">Consultoria empresarial</a></li>
+                <li><Link to="/consultoria-comercial/" className="hover:text-white transition-colors">Consultoria comercial</Link></li>
+                <li><Link to="/gestao-empresarial/" className="hover:text-white transition-colors">Gestão empresarial</Link></li>
                 <li><Link to="/portfolio/" className="hover:text-white transition-colors">Trabalhos</Link></li>
                 <li><Link to="/sobre/" className="hover:text-white transition-colors">Quem está à frente</Link></li>
                 <li><Link to="/branding/" className="hover:text-white transition-colors">Marca e identidade</Link></li>
               </ul>
             </div>
             <div>
-              <h4 className="font-mono text-xs font-bold uppercase tracking-widest text-brand-cyan mb-5">Inteligência</h4>
+              <h4 className="font-mono text-xs font-bold uppercase tracking-widest text-brand-cyan mb-5">Informações</h4>
               <ul className="space-y-4 text-sm text-[#8b9f99]">
                 <li><Link to="/blog/" className="hover:text-white transition-colors">Artigos e orientações</Link></li>
                 <li><Link to="/sites/" className="hover:text-white transition-colors">Sites Estratégicos</Link></li>
                 <li><Link to="/redes-sociais/" className="hover:text-white transition-colors">Redes sociais e conteúdo</Link></li>
                 <li><Link to="/seo-geo/" className="hover:text-white transition-colors">Buscas com IA</Link></li>
-                <li><a href="/intelligence/" className="hover:text-white transition-colors">IA e automação para negócios</a></li>
+                <li><Link to="/marketing-digital/" className="hover:text-white transition-colors">Marketing e presença digital</Link></li>
+                <li><Link to="/automacao-empresarial/" className="hover:text-white transition-colors">Automação empresarial</Link></li>
+                <li><a href="/intelligence/" className="hover:text-white transition-colors">Exemplos de automação</a></li>
               </ul>
             </div>
           </div>

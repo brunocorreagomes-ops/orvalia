@@ -2,12 +2,18 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import "../contact.css";
 import { siteConfig } from "../lib/site-config";
 import { trackEvent } from "../lib/analytics";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import SEO from "../components/SEO";
 import { ArrowUpRight, Check, Clock, Mail, MapPin, Phone } from "lucide-react";
 
 export default function Contato() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
+  const { search } = useLocation();
+  const [priorityChoice, setPriorityChoice] = useState("");
+  useEffect(() => {
+    const interests: Record<string, string> = { comercial: "Consultoria comercial", gestao: "Consultoria empresarial e processos", marketing: "Presença digital e redes sociais", automacao: "Assistentes de IA e automação" };
+    setPriorityChoice(interests[new URLSearchParams(search).get("servico") || ""] || "");
+  }, [search]);
   const sending = useRef(false);
   const started = useRef(false);
   const successHeading = useRef<HTMLHeadingElement>(null);
@@ -23,7 +29,7 @@ export default function Contato() {
     const value = (name: string) => String(form.get(name) || '');
     const chosenPriority = value('entry.695967425');
     const socialInquiry = chosenPriority === 'Presença digital e redes sociais';
-    const newInquiry = ['Consultoria empresarial e processos', 'Assistentes de IA e automação'].includes(chosenPriority);
+    const newInquiry = ['Consultoria comercial', 'Consultoria empresarial e processos', 'Assistentes de IA e automação'].includes(chosenPriority);
     // Keep the accepted Google Form option; record the specific service in the context.
     const priority = socialInquiry || newInquiry ? 'Diagnóstico completo' : chosenPriority;
     const context = socialInquiry ? `Interesse: análise da presença digital e conteúdo para redes sociais.\n${value('entry.591864992')}` : newInquiry ? `Interesse: ${chosenPriority}.\n${value('entry.591864992')}` : value('entry.591864992');
@@ -53,7 +59,7 @@ export default function Contato() {
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.18em] font-bold text-brand-cyan-dark mb-5">Converse com Bruno</p>
+              
               <h1 className="page-title text-4xl sm:text-5xl md:text-6xl font-medium tracking-tight leading-[1.03] mb-7">
                 Vamos entender o que sua empresa precisa.
               </h1>
@@ -61,7 +67,7 @@ export default function Contato() {
                 A conversa inicial é conduzida diretamente por <strong>Bruno Correa Gomes</strong>. Conte o que está dificultando suas vendas, sua gestão ou a rotina da equipe. A partir disso, avaliamos uma solução sob medida para o seu negócio.
               </p>
 
-              <a href="#contact-form-title" className="lg:hidden inline-flex items-center gap-3 mb-9 text-sm font-semibold underline underline-offset-4">Contar sobre meu projeto <ArrowUpRight size={16} aria-hidden="true" /></a>
+              <a className="orv-primary mb-4" href="https://wa.me/5519992364061?text=Ol%C3%A1%2C%20Bruno!%20Quero%20conversar%20sobre%20minha%20empresa." target="_blank" rel="noopener noreferrer">Conversar pelo WhatsApp <ArrowUpRight size={18}/></a><br/><a href="#contact-form-title" className="lg:hidden inline-flex items-center gap-3 mb-9 text-sm font-semibold underline underline-offset-4">Contar sobre meu projeto <ArrowUpRight size={16} aria-hidden="true" /></a>
 
               <div className="p-6 md:p-7 bg-brand-warm border border-brand-line mb-9">
                 <h2 className="text-sm font-bold uppercase tracking-wider mb-4">Como funciona</h2>
@@ -94,27 +100,28 @@ export default function Contato() {
 
             <section aria-labelledby="contact-form-title" className="inquiry-panel min-w-0">
               <div className="inquiry-heading">
-                <span className="inquiry-eyebrow">Uma boa conversa começa aqui</span>
-                <h2 id="contact-form-title" tabIndex={-1}>O que você quer transformar?</h2>
+                
+                <h2 id="contact-form-title" tabIndex={-1}>Conte o que sua empresa precisa</h2>
                 <p>Conte o essencial. O próximo passo a gente constrói junto.</p>
               </div>
-              {status === 'success' ? <div className="inquiry-confirmation" role="status"><Check size={36} aria-hidden="true" /><h3 ref={successHeading} tabIndex={-1}>Seu projeto chegou até nós.</h3><p>Solicitação recebida pela Orvalia. Vamos analisar o contexto e responder pelo e-mail informado.</p><p>Prefere conversar agora? <a href="mailto:orvaliastudio@gmail.com">Escreva para orvaliastudio@gmail.com</a>.</p><button type="button" onClick={() => { setStatus('idle'); started.current = false; }}>Enviar outro projeto</button></div> : <form onSubmit={onSubmit} onFocusCapture={() => { if (!started.current) { started.current = true; trackEvent('contact_form_start', { source_page: '/contato/' }); } }}>
+              {status === 'success' ? <div className="inquiry-confirmation" role="status"><Check size={36} aria-hidden="true" /><h3 ref={successHeading} tabIndex={-1}>Seu projeto chegou até nós.</h3><p>Solicitação recebida pela Orvalia. Vamos analisar o contexto e responder pelo e-mail informado.</p><p>Prefere conversar agora? <a href="mailto:orvaliastudio@gmail.com">Escreva para orvaliastudio@gmail.com</a>.</p><button type="button" onClick={() => { setStatus('idle'); setPriorityChoice(''); started.current = false; }}>Enviar outro projeto</button></div> : <form onSubmit={onSubmit} onFocusCapture={() => { if (!started.current) { started.current = true; trackEvent('contact_form_start', { source_page: '/contato/' }); } }}>
                 <div className="inquiry-honeypot" aria-hidden="true"><label>Deixe este campo vazio<input name="website_check" tabIndex={-1} autoComplete="off" /></label></div>
                 <fieldset className="inquiry-section">
                   <legend><span>01</span> Seu momento</legend>
                   <p id="priority-help" className="inquiry-hint">Escolha o que mais precisa melhorar.</p>
                   <div className="inquiry-options" aria-describedby="priority-help">
                     {[
+                      ["Consultoria comercial", "Vender mais e organizar as vendas", "Melhorar orçamentos, atendimento e acompanhamento de clientes"],
                       ["Consultoria empresarial e processos", "Organizar a empresa e melhorar a gestão", "Organizar a operação e estruturar o negócio"],
                       ["Assistentes de IA e automação", "Reduzir tarefas manuais e repetitivas", "Facilitar rotinas e apoiar a equipe"],
                       ["Marca e identidade visual", "Marca e identidade", "Apresentar o valor da sua empresa"],
-                      ["Criar ou melhorar o site", "Site estratégico", "Transformar visitas em conversas"],
-                      ["Google, SEO e buscas com IA", "Google e buscas com IA", "Ser encontrado por quem procura"],
-                      ["Presença digital e redes sociais", "Redes sociais e conteúdo", "Análise, posts para feed e vídeos para stories"],
+                      ["Criar ou melhorar o site", "Criar ou melhorar meu site", "Transformar visitas em conversas"],
+                      ["Google, SEO e buscas com IA", "Aparecer nas buscas do Google", "Ser encontrado por quem procura"],
+                      ["Presença digital e redes sociais", "Redes sociais e conteúdo", "Planejamento, publicações e vídeos"],
                       ["Diagnóstico completo", "Ainda não sei por onde começar", "Entender por onde começar"],
                     ].map(([value, title, hint]) => (
                       <label key={value} className="inquiry-option">
-                        <input type="radio" name="entry.695967425" value={value} required />
+                        <input type="radio" name="entry.695967425" value={value} checked={priorityChoice===value} onChange={()=>setPriorityChoice(value)} required />
                         <span className="inquiry-option-copy"><strong>{title}</strong><span>{hint}</span></span>
                         <Check size={16} aria-hidden="true" />
                       </label>
