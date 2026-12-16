@@ -10,11 +10,11 @@ const graphs = scripts(root);
 assert.equal(graphs.filter(item => item['@id'] === 'https://orvalia.com.br/#organization').length, 1, 'Home has one authoritative organization');
 const faqs = graphs.filter(item => item['@type'] === 'FAQPage');
 assert.equal(faqs.length, 1, 'One home FAQ source');
-assert.equal(faqs[0].mainEntity.length, 6, 'Six practical contact questions');
+assert.equal(faqs[0].mainEntity.length, 8, 'Eight practical contact questions');
 const details = [...root.matchAll(/<details\b[^>]*>([\s\S]*?)<\/details>/g)].map(match => decode(match[1].replace(/<[^>]*>/g, '')));
 for (const faq of faqs[0].mainEntity) assert(details.some(text => text.includes(faq.name) && text.includes(faq.acceptedAnswer.text)), `Visible FAQ matches schema: ${faq.name}`);
 assert(root.includes('Consultoria estratégica e comercial para empresas'));
-assert(root.includes('Identidade visual e criação de sites em Indaiatuba e Campinas'));
+assert(root.includes('Criação de sites') && root.includes('Cada projeto é único.'));
 assert(root.includes('Tudo depende de mim.') && root.includes('Vendo menos do que poderia.') && root.includes('Minha equipe perde tempo.'));
 assert(root.includes('Bruno analisa e responde pelo e-mail informado.'));
 assert(!root.includes('Av. Presidente Kennedy') && !root.includes('contato@orvalia.com.br'), 'No unconfirmed address or mailbox');
@@ -64,3 +64,5 @@ assert(scripts(social).some(item=>item['@type']==='Service' && item.url==='https
 for (const item of scripts(social).find(item=>item['@type']==='FAQPage').mainEntity) assert(decode(social).includes(item.acceptedAnswer.text));
 assert(fs.readFileSync('dist/contato/index.html','utf8').includes('value="Presença digital e redes sociais"'));
 console.log('PASS: presence analysis and social content service, explicit scope, visible FAQ and inquiry option.');
+
+for(const route of ["/consultoria-comercial/","/gestao-empresarial/","/marketing-digital/","/automacao-empresarial/"]){const html=fs.readFileSync(path.join('dist',route,'index.html'),'utf8');assert(root.includes('href="'+route+'"'));assert(sitemap.includes('<loc>https://orvalia.com.br'+route+'</loc>'));assert(html.includes('rel="canonical" href="https://orvalia.com.br'+route+'"'));assert.equal([...html.matchAll(/<h1\b/g)].length,1);}

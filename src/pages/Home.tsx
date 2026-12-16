@@ -20,7 +20,7 @@ export default function Home() {
   return (
     <>
       <SEO
-        title="Consultoria empresarial e comercial sob medida | Orvalia"
+        title="Consultoria empresarial em Indaiatuba | Orvalia"
         description="Consultoria estratégica e comercial sob medida para melhorar vendas, organizar processos e automatizar rotinas. Indaiatuba, Campinas e todo o Brasil."
         socialTitle="Orvalia | Consultoria empresarial sob medida"
         socialDescription="Entendemos o que trava sua empresa e desenhamos soluções sob medida para melhorar vendas, processos e produtividade."
@@ -31,20 +31,20 @@ export default function Home() {
       <Hero />
       <section id="areas" className="scroll-mt-28 py-12 md:py-20 bg-brand-warm border-t border-brand-line">
         <div className="container mx-auto px-6">
-          <p className="font-mono text-xs uppercase tracking-widest font-bold text-brand-cyan-dark mb-4">O que ajudamos a resolver</p>
+          
           <h2 className="text-3xl md:text-5xl font-medium tracking-tight max-w-4xl">Sua empresa enfrenta algum desses problemas?</h2>
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 mt-7">
-            <article id="strategy" className="scroll-mt-28 p-5 md:p-7 border border-brand-line">
+          <div className="orv-problems mt-7">
+            <article id="strategy" className="orv-problem scroll-mt-28">
               <h3 className="text-2xl font-medium tracking-tight mb-3">Tudo depende de mim.</h3>
               <p className="text-brand-muted leading-relaxed">Pedidos atrasados, falta de controle, responsabilidades indefinidas e decisões sem informação.</p>
               <p className="font-semibold mt-4 text-brand-ink">O que buscamos melhorar:</p><p className="mt-1 text-brand-muted">Processos claros, prazos, responsabilidades e controle de custos e resultados.</p>
             </article>
-            <article className="p-5 md:p-7 border border-brand-line">
+            <article className="orv-problem scroll-mt-28">
               <h3 className="text-2xl font-medium tracking-tight mb-3">Vendo menos do que poderia.</h3>
               <p className="text-brand-muted leading-relaxed">Orçamentos sem retorno, clientes que não chegam e uma oferta que não comunica seu valor.</p>
               <p className="font-semibold mt-4 text-brand-ink">O que buscamos melhorar:</p><p className="mt-1 text-brand-muted">Captação, acompanhamento comercial, posicionamento e conversão de oportunidades.</p>
             </article>
-            <article className="p-5 md:p-7 border border-brand-line">
+            <article className="orv-problem scroll-mt-28">
               <h3 className="text-2xl font-medium tracking-tight mb-3">Minha equipe perde tempo.</h3>
               <p className="text-brand-muted leading-relaxed">Perguntas repetidas, cadastros manuais e informações espalhadas em mensagens e planilhas.</p>
               <p className="font-semibold mt-4 text-brand-ink">O que buscamos melhorar:</p><p className="mt-1 text-brand-muted">Rotinas mais simples, informações acessíveis e automação com supervisão humana.</p>
@@ -63,14 +63,31 @@ export default function Home() {
         </div>
       </section>
       {/* 4. MÉTODO */}
+      <section id="formas-trabalhar" className="scroll-mt-28 py-12 md:py-20 bg-brand-ink text-brand-warm">
+        <div className="container mx-auto px-6">
+          <h2 className="text-3xl md:text-5xl font-medium tracking-tight">Uma consultoria. As soluções que seu negócio precisa.</h2>
+          <p className="text-[#b1bdb8] max-w-3xl mt-4 leading-relaxed">A estratégia orienta tudo. Se a prioridade for vender, organizamos o comercial. Se for operar melhor, estruturamos processos. Quando fizer sentido, desenvolvemos marca, site, conteúdo ou tecnologia.</p>
+          <div className="orv-service-list mt-8">
+            {[
+              ["Consultoria comercial","Organize seus orçamentos, encontre oportunidades e acompanhe suas vendas.","/consultoria-comercial/"],
+              ["Gestão empresarial","Defina responsabilidades, simplifique rotinas e acompanhe seus resultados.","/gestao-empresarial/"],
+              ["Marca, marketing e sites","Apresente sua empresa com clareza e ajude seus clientes a encontrar você.","/marketing-digital/"],
+              ["Automação e inteligência artificial","Reduza tarefas repetitivas e organize informações e atendimento.","/automacao-empresarial/"]
+            ].map(([name,copy,url],i)=><Link key={url} to={url} className="orv-service-row"><span className="orv-service-index">0{i+1}</span><h3>{name}</h3><p>{copy}</p><span aria-hidden="true">↗</span></Link>)}
+          </div>
+          <div id="studio" className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-base underline underline-offset-4"><span id="gap-percepcao"/><Link to="/branding/">Identidade visual</Link><Link to="/sites/">Criação de sites</Link><Link to="/seo-geo/">Ser encontrado no Google</Link><Link to="/redes-sociais/">Redes sociais</Link><a href="/intelligence/">Exemplos de automação</a></div>
+          <p className="text-[#b1bdb8] text-sm mt-7">Também atendemos demandas pontuais, sem obrigatoriedade de contratar uma consultoria completa.</p>
+        </div>
+      </section>
+
       <section id="metodo" className="scroll-mt-28 py-12 md:py-20 bg-brand-warm border-t border-brand-line">
         <div className="container mx-auto px-6">
-          <h2 className="text-3xl md:text-5xl font-medium tracking-tight mb-8">Como funciona na prática</h2>
-          <ol className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <h2 className="text-3xl md:text-5xl font-medium tracking-tight mb-4">Cada projeto é único.</h2><p className="orv-intro mb-8">Temos um método próprio, mas não entregamos soluções prontas. O trabalho começa com sua realidade, seu orçamento e suas prioridades.</p>
+          <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
               ["01", "Você conta o problema", "Entendemos seu segmento, equipe, clientes, números e prioridades. Não existe uma solução igual para todos."],
               ["02", "Definimos a solução", "Identificamos causas, priorizamos ações e definimos entregas, indicadores, valores e prazos com você."],
-              ["03", "Colocamos em prática", "Executamos o plano com sua equipe e acompanhamos os indicadores acordados, ajustando quando necessário."]
+              ["03", "Colocamos em prática", "Executamos o plano com sua equipe e acompanhamos os indicadores acordados, ajustando quando necessário."], ["04", "Acompanhamos a evolução", "Combinamos revisões, suporte e próximos passos na proposta. Você sabe o que esperar de cada etapa."]
             ].map(([number,title,description]) => <li key={number} className="border-t border-brand-line pt-5"><span className="font-mono text-xs text-brand-cyan-dark">{number}</span><h3 className="text-xl font-semibold mt-2 mb-2">{title}</h3><p className="text-brand-muted leading-relaxed">{description}</p></li>)}
           </ol>
           <Link to="/contato/" className="project-detail-link inline-block mt-8">Conversar sobre meu negócio ↗</Link>
@@ -78,25 +95,13 @@ export default function Home() {
       </section>
 
 
-      <section id="formas-trabalhar" className="scroll-mt-28 py-12 md:py-20 bg-brand-ink text-brand-warm">
-        <div className="container mx-auto px-6">
-          <h2 className="text-3xl md:text-5xl font-medium tracking-tight">Uma consultoria. As soluções que seu negócio precisa.</h2>
-          <p className="text-[#b1bdb8] max-w-3xl mt-4 leading-relaxed">A estratégia orienta tudo. Se a prioridade for vender, organizamos o comercial. Se for operar melhor, estruturamos processos. Quando fizer sentido, desenvolvemos marca, site, conteúdo ou tecnologia.</p>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
-            <div className="border-t border-[#56615d] pt-4"><h3 className="text-xl font-semibold mb-2">Gestão e estratégia comercial</h3><p className="text-[#b1bdb8] text-sm leading-relaxed">Planejamento, organização da operação, indicadores, processos de vendas e apoio à estruturação de acordos comerciais, com validação jurídica por advogado.</p></div>
-            <div id="studio" className="scroll-mt-28 border-t border-[#56615d] pt-4"><span id="gap-percepcao" className="scroll-mt-28"/><h3 className="text-xl font-semibold mb-2">Marca, marketing e presença digital</h3><p className="text-[#b1bdb8] text-sm leading-relaxed mb-3">Identidade visual e criação de sites em Indaiatuba e Campinas, conforme as necessidades comerciais.</p><div className="flex flex-wrap gap-x-4 gap-y-2 text-sm underline underline-offset-4"><Link to="/branding/">Identidade visual</Link><Link to="/sites/">Sites</Link><Link to="/seo-geo/">Google e buscas com IA</Link><Link to="/redes-sociais/">Redes sociais</Link></div></div>
-            <div className="border-t border-[#56615d] pt-4"><h3 className="text-xl font-semibold mb-2">Assistentes de IA e automação</h3><p className="text-[#b1bdb8] text-sm leading-relaxed mb-3">Atendimento, orçamentos, consulta a documentos e organização de tarefas com soluções personalizadas.</p><a href="/intelligence/" className="text-brand-cyan underline underline-offset-4 text-sm">Ver exemplos de aplicação ↗</a></div>
-          </div>
-          <p className="text-[#b1bdb8] text-sm mt-7">Também atendemos demandas pontuais, sem obrigatoriedade de contratar uma consultoria completa.</p>
-        </div>
-      </section>
-
+      <section className="orv-investment"><div className="container mx-auto px-6 orv-investment-grid"><h2>Qualidade que cabe na realidade do seu negócio.</h2><div><p>Você não precisa contratar tudo de uma vez. Podemos começar pelo que é mais urgente e evoluir por etapas.</p><p>O investimento é definido de acordo com a complexidade, as entregas e o seu orçamento. Conversamos sobre condições de pagamento antes de você decidir, sem surpresas.</p><Link className="orv-text-link" to="/contato/">Vamos conversar sobre valores ↗</Link></div></div></section>
       <section id="cases" className="scroll-mt-28 py-12 md:py-20 bg-brand-warm border-t border-brand-line">
         <div className="container mx-auto px-6">
           <h2 className="text-3xl md:text-5xl font-medium tracking-tight">Conheça trabalhos já realizados</h2>
           <p className="text-brand-muted mt-3 mb-6">Projetos de marca e presença digital desenvolvidos para clientes reais.</p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            {projects.map(project => <Link key={project.slug} to={`/portfolio/${project.slug}/`} className="border border-brand-line p-4 flex items-center justify-between gap-4 hover:bg-brand-mineral"><span><strong className="block">{project.client}</strong><span className="text-sm text-brand-muted">{project.category}</span></span><span aria-hidden="true">↗</span></Link>)}
+          <div className="orv-project-grid">
+            {projects.map(project => <Link key={project.slug} to={`/portfolio/${project.slug}/`} className="orv-project"><div className="orv-project-image"><img src={project.image} width={project.width} height={project.height} loading="lazy" decoding="async" alt={`Projeto ${project.client}`}/></div><div className="orv-project-info"><span><strong className="block">{project.client}</strong><span className="text-brand-muted">{project.description}</span></span><span aria-hidden="true">↗</span></div></Link>)}
           </div>
           <Link to="/portfolio/" className="project-detail-link inline-block mt-6">Ver portfólio completo ↗</Link>
           <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-brand-muted"><Link className="underline" to="/blog/identidade-visual-precos/">Investimento em identidade visual</Link><Link className="underline" to="/blog/quanto-custa-site-indaiatuba/">Investimento em sites</Link></div>
@@ -112,12 +117,12 @@ export default function Home() {
       <section className="py-12 md:py-20 bg-brand-mineral text-brand-ink border-t border-brand-line">
         <div className="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
           <div className="lg:col-span-4">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] font-bold text-brand-cyan-dark mb-5">07 / Perguntas frequentes</p>
-            <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-tight">Antes de dar o próximo passo.</h2>
+            
+            <h2 className="text-4xl md:text-5xl font-medium tracking-tight leading-tight">Perguntas antes de contratar</h2>
           </div>
           <div className="lg:col-span-8 divide-y divide-brand-line">
             {homeFaqs.map(item => <details key={item.question} className="py-6 group">
-              <summary className="cursor-pointer list-none flex items-center justify-between gap-6 text-lg font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-cyan-dark">{item.question}<span aria-hidden="true" className="text-brand-cyan-dark text-2xl">+</span></summary>
+              <summary className="cursor-pointer list-none flex items-center justify-between gap-6 text-lg font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-cyan-dark">{item.question}<span aria-hidden="true" className="orv-faq-sign text-brand-cyan-dark text-2xl">+</span></summary>
               <p className="pt-4 text-brand-muted leading-relaxed max-w-3xl">{item.answer}</p>
             </details>)}
           </div>

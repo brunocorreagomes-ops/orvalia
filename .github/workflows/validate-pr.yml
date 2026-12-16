@@ -1,0 +1,47 @@
+name: Validar site antes de publicar
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: ['feature/orvalia-comercial-editorial-20261214']
+permissions:
+  contents: read
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run test:contact
+      - run: npm run test:analytics
+      - run: npm run build
+      - run: npm run verify
+      - name: Instalar navegador para validação
+        run: |
+          npm install --no-save --package-lock=false playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Testar navegação e interação mobile
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 4173 > /tmp/orvalia-preview.log 2>&1 &
+          node scripts/verify-mobile.mjs
+          node scripts/verify-final.mjs
+      - name: Verificar entrega real de um contato de homologação
+        if: github.event_name == 'push' && github.ref == 'refs/heads/feature/orvalia-comercial-editorial-20261214'
+        run: node scripts/verify-contact-live.mjs
+      - name: Relatório de vulnerabilidades de produção
+        run: npm audit --omit=dev --json > validation-screenshots/audit-production.json || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capturas-orvalia
+          path: validation-screenshots/
+          if-no-files-found: ignore

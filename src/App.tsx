@@ -7,6 +7,7 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import { MessageCircle } from "lucide-react";
 import Home from "./pages/Home";
+import BusinessService, { businessServices } from "./pages/BusinessService";
 import Portfolio from "./pages/Portfolio";
 import Sobre from "./pages/Sobre";
 import Contato from "./pages/Contato";
@@ -119,6 +120,7 @@ export default function App() {
         <Navbar />
         <Routes>
           <Route path="/" element={<Home />} />
+          {businessServices.map(service => <Route key={service.slug} path={service.slug} element={<BusinessService service={service} />} />)}
           <Route path="/branding" element={<AgenciaIndaiatuba />} />
           <Route path="/sites" element={<SitesEstrategicos />} />
           <Route path="/seo-geo" element={<PresencaDigital />} />
