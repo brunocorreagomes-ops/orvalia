@@ -7,14 +7,14 @@ export default function Hero() {
   return <section data-contact-hero className="orv-opening bg-brand-mineral text-brand-ink">
     <div className="container mx-auto px-6 orv-opening-grid">
       <div className="orv-opening-copy">
-        <p className="orv-opening-label">Consultoria estratégica e comercial para empresas</p>
-        <h1 className="orv-display">Seu negócio pode ir <em>mais longe.</em></h1>
-        <p className="orv-intro">Ajudamos você a vender melhor, organizar sua empresa e ganhar tempo. Entendemos sua realidade e construímos a solução com você, do planejamento à prática.</p>
+        <p className="orv-opening-label">Consultoria comercial e de gestão em Indaiatuba</p>
+        <h1 className="orv-display">Organize a operação.<br /> <em>Venda melhor.</em></h1>
+        <p className="orv-intro">Ajudamos sua empresa a acompanhar orçamentos em aberto, organizar processos e reduzir tarefas repetitivas.</p>
         <div className="orv-actions">
-          <a className="orv-primary" href="https://wa.me/5519992364061?text=Ol%C3%A1%2C%20Bruno!%20Quero%20melhorar%20minha%20empresa." target="_blank" rel="noopener noreferrer" data-analytics-event="whatsapp_floating_click" data-analytics-location="hero">Conversar sem compromisso <ArrowUpRight size={19}/></a>
-          <a className="orv-text-link" href="#areas">Veja como podemos ajudar ↓</a>
+          <a className="orv-primary" href="https://wa.me/5519992364061?text=Ol%C3%A1%2C%20Bruno!%20Quero%20melhorar%20minha%20empresa." target="_blank" rel="noopener noreferrer" data-analytics-event="whatsapp_floating_click" data-analytics-location="hero">Falar com Bruno no WhatsApp <ArrowUpRight size={19}/></a>
+          <a className="orv-text-link" href="#formas-trabalhar">Conhecer os serviços</a>
         </div>
-        <p className="orv-note">Atendimento direto com Bruno. <Link to="/contato/">Prefere escrever? Você preenche um formulário curto. Bruno analisa e responde pelo e-mail informado.</Link></p>
+        <p className="orv-note"><Link to="/contato/">Enviar pelo formulário</Link></p>
       </div>
       <div className="orv-art" data-active={active}>
         <button type="button" className="orv-art-button" aria-pressed={active} aria-label="Alternar composição visual da Orvalia" onClick={()=>setActive(v=>!v)}>
