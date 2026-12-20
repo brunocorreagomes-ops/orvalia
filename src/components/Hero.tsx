@@ -1,9 +1,7 @@
 import { Link } from "react-router-dom";
-import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 
 export default function Hero() {
-  const [active, setActive] = useState(false);
   return <section data-contact-hero className="orv-opening bg-brand-mineral text-brand-ink">
     <div className="container mx-auto px-6 orv-opening-grid">
       <div className="orv-opening-copy">
@@ -16,17 +14,16 @@ export default function Hero() {
         </div>
         <p className="orv-note"><Link to="/contato/">Enviar pelo formulário</Link></p>
       </div>
-      <div className="orv-art" data-active={active}>
-        <button type="button" className="orv-art-button" aria-pressed={active} aria-label="Alternar composição visual da Orvalia" onClick={()=>setActive(v=>!v)}>
-          <svg viewBox="0 0 360 320" aria-hidden="true" className="orv-art-svg">
-            <path d="M24 268 L24 48 L136 48 L136 178 L244 178 L244 48 L336 48" fill="none" stroke="currentColor" strokeWidth="1"/>
-            <path className="orv-art-path" d="M24 268 L136 156 L244 156 L336 48" fill="none" stroke="#006a67" strokeWidth="3"/>
-            <circle className="orv-art-point" cx="244" cy="156" r="8" fill="#006a67"/>
-            <path d="M24 284 H336 M24 278 V290 M336 278 V290" stroke="currentColor" opacity=".4"/>
-          </svg>
-          <span className="orv-art-caption">Um caminho próprio para cada negócio.</span>
-        </button>
-      </div>
+      <Link className="orv-hero-project" to="/portfolio/quinta-de-caraiva/">
+        <figure>
+          <img src="/cases/quinta-de-caraiva-mobile.jpg" width={899} height={1536}
+            alt="Captura da página de hospedagem com o botão Reservar sua estadia" />
+          <figcaption>
+            <strong>Quinta de Caraíva <ArrowUpRight size={16} aria-hidden="true" /></strong>
+            <span>Site da hospedagem com contato direto para reservas.</span>
+          </figcaption>
+        </figure>
+      </Link>
     </div>
     <div className="container mx-auto px-6"><div className="orv-opening-foot">Indaiatuba e região <span>Atendimento em todo o Brasil</span></div></div>
   </section>;
