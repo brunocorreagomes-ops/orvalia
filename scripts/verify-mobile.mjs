@@ -13,8 +13,9 @@ try{
   assert.equal(await page.locator('h1').count(),1);
   assert.equal(await page.locator('h1').textContent(),'Organize a operação. Venda melhor.');
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow at '+width);
-  const art=page.getByRole('button',{name:'Alternar composição visual da Orvalia'});
-  await art.click();assert.equal(await art.getAttribute('aria-pressed'),'true');
+  const project=page.locator('[data-contact-hero]').getByRole('link',{name:/Quinta de Caraíva/});
+  assert.equal(await project.getAttribute('href'),'/portfolio/quinta-de-caraiva/');
+  assert(await project.locator('img').evaluate(img=>img.complete && img.naturalWidth>0));
   if(width<1280){await page.getByRole('button',{name:'Abrir menu de navegação'}).click();assert(await page.getByRole('navigation',{name:'Menu de navegação'}).isVisible());await page.getByRole('button',{name:'Fechar menu de navegação'}).click();}
   await page.screenshot({path:'validation-screenshots/home-'+width+'.png',fullPage:true});
   await page.goto(base+'/consultoria-comercial/',{waitUntil:'networkidle'});
