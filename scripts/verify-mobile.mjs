@@ -11,7 +11,7 @@ try{
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(base+'/',{waitUntil:'networkidle'});
   assert.equal(await page.locator('h1').count(),1);
-  assert.equal(await page.locator('h1').textContent(),'Seu negócio pode ir mais longe.');
+  assert.equal(await page.locator('h1').textContent(),'Organize a operação. Venda melhor.');
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow at '+width);
   const art=page.getByRole('button',{name:'Alternar composição visual da Orvalia'});
   await art.click();assert.equal(await art.getAttribute('aria-pressed'),'true');
