@@ -18,7 +18,7 @@ jobs:
       - name: Atualizar React Router na linha 7
         run: |
           npm install --save-exact --package-lock-only --ignore-scripts react-router@7 react-router-dom@7
-          sed -i 's|from "react-router-dom/server"|from "react-router"|' src/entry-server.tsx
+          sed -i 's|react-router-dom/server|react-router|g' src/entry-server.tsx
           npm audit fix --package-lock-only --ignore-scripts || true
           npm ci
           npm ls react-router react-router-dom
