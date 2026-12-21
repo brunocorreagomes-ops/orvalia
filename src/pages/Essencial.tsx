@@ -35,10 +35,10 @@ export default function Essencial() {
 
         <div className="space-y-8 md:space-y-10">
           <div className="p-10 md:p-12 bg-brand-warm border border-brand-line rounded-[2rem]">
-            <h3 className="text-xl md:text-2xl font-medium text-brand-ink mb-8 flex items-center gap-4 tracking-tight">
+            <h2 className="text-xl md:text-2xl font-medium text-brand-ink mb-8 flex items-center gap-4 tracking-tight">
               <Target size={24} className="text-brand-cyan-dark" />
               O que contempla
-            </h3>
+            </h2>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-5 md:gap-6">
               {[
                 "Página para apresentar sua oferta e receber contatos",
@@ -60,12 +60,12 @@ export default function Essencial() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             <div className="p-8 bg-brand-warm border border-brand-line rounded-[2rem]">
               <Clock size={28} className="text-brand-cyan-dark mb-5" strokeWidth={1.5} />
-              <h4 className="text-brand-ink font-bold mb-2">Prazo de Entrega</h4>
+              <h3 className="text-brand-ink font-bold mb-2">Prazo de Entrega</h3>
               <p className="text-sm text-[#55615d] leading-relaxed">Aproximadamente 7 a 10 dias úteis após o alinhamento estratégico.</p>
             </div>
             <div className="p-8 bg-brand-warm border border-brand-line rounded-[2rem]">
               <RotateCcw size={28} className="text-brand-cyan-dark mb-5" strokeWidth={1.5} />
-              <h4 className="text-brand-ink font-bold mb-2">Ajustes Inclusos</h4>
+              <h3 className="text-brand-ink font-bold mb-2">Ajustes Inclusos</h3>
               <p className="text-sm text-[#55615d] leading-relaxed">Até 2 rodadas de revisões editoriais para garantir precisão e satisfação.</p>
             </div>
           </div>
@@ -83,7 +83,7 @@ export default function Essencial() {
           ].map((item, i) => (
             <div key={i} className="border-l border-brand-line pl-6">
               <div className="font-mono text-xs font-bold uppercase tracking-widest text-[#4c5955] mb-4">Passo / {item.step}</div>
-              <h4 className="text-brand-ink font-bold mb-2">{item.title}</h4>
+              <h3 className="text-brand-ink font-bold mb-2">{item.title}</h3>
               <p className="text-sm text-[#55615d] leading-relaxed">{item.desc}</p>
             </div>
           ))}

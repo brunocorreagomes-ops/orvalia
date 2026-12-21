@@ -35,10 +35,10 @@ export default function Evolucao() {
 
         <div className="space-y-8 md:space-y-10">
           <div className="p-10 md:p-12 border border-[#23312e] bg-transparent rounded-[2rem]">
-            <h3 className="text-xl md:text-2xl font-medium text-white mb-8 flex items-center gap-4 tracking-tight">
+            <h2 className="text-xl md:text-2xl font-medium text-white mb-8 flex items-center gap-4 tracking-tight">
               <Globe size={24} className="text-brand-cyan" strokeWidth={1.5} />
               O acompanhamento
-            </h3>
+            </h2>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-5 md:gap-6">
               {[
                 "Consultoria Mensal de Estratégia",
@@ -61,12 +61,12 @@ export default function Evolucao() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             <div className="p-8 border border-[#23312e] bg-transparent rounded-[2rem]">
               <Clock size={28} className="text-brand-cyan mb-5" strokeWidth={1.5} />
-              <h4 className="text-white font-bold mb-2">Prazos e Ciclos</h4>
+              <h3 className="text-white font-bold mb-2">Prazos e Ciclos</h3>
               <p className="text-sm text-[#8b9f99] leading-relaxed">Cronograma personalizado de acordo com o roadmap trimestral de crescimento.</p>
             </div>
             <div className="p-8 border border-[#23312e] bg-transparent rounded-[2rem]">
               <Infinity size={28} className="text-brand-cyan mb-5" strokeWidth={1.5} />
-              <h4 className="text-white font-bold mb-2">Ajustes Contínuos</h4>
+              <h3 className="text-white font-bold mb-2">Ajustes Contínuos</h3>
               <p className="text-sm text-[#8b9f99] leading-relaxed">Testes A/B e suporte evolutivo constante integrados no contrato (fee mensal).</p>
             </div>
           </div>
@@ -77,7 +77,7 @@ export default function Evolucao() {
         <h2 className="text-3xl font-medium text-white mb-16 text-center tracking-tight">Gestão Orientada a Dados</h2>
         <div className="p-12 md:p-16 border border-[#23312e] rounded-[2rem] flex flex-col md:flex-row gap-16 items-center">
           <div className="flex-1">
-            <h4 className="text-2xl font-medium text-white mb-6">Como funciona a parceria?</h4>
+            <h3 className="text-2xl font-medium text-white mb-6">Como funciona a parceria?</h3>
             <p className="text-[#a9b8b3] leading-relaxed text-lg">
               Diferente de projetos isolados, no plano <span className="text-brand-cyan font-bold italic">Evolução</span>, assumimos a posição de braço direito digital da sua empresa. Atuamos desde a análise de dados comportamentais no Google Analytics até ao redesenho de páginas críticas para maximizar o seu faturamento.
             </p>

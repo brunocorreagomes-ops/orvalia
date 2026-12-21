@@ -35,10 +35,10 @@ export default function Profissional() {
 
         <div className="space-y-8 md:space-y-10">
           <div className="p-10 md:p-12 bg-brand-mineral border border-brand-line rounded-[2rem]">
-            <h3 className="text-xl md:text-2xl font-medium text-brand-ink mb-8 flex items-center gap-4 tracking-tight">
+            <h2 className="text-xl md:text-2xl font-medium text-brand-ink mb-8 flex items-center gap-4 tracking-tight">
               <Shield size={24} className="text-brand-cyan-dark" strokeWidth={1.5} />
               O que contempla
-            </h3>
+            </h2>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-5 md:gap-6">
               {[
                 "Website Multi-páginas",
@@ -61,12 +61,12 @@ export default function Profissional() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             <div className="p-8 bg-brand-mineral border border-brand-line rounded-[2rem]">
               <Clock size={28} className="text-brand-cyan-dark mb-5" strokeWidth={1.5} />
-              <h4 className="text-brand-ink font-bold mb-2">Prazo de Entrega</h4>
+              <h3 className="text-brand-ink font-bold mb-2">Prazo de Entrega</h3>
               <p className="text-sm text-[#55615d] leading-relaxed">De 15 a 21 dias úteis, respeitando a complexidade estratégica do projeto.</p>
             </div>
             <div className="p-8 bg-brand-mineral border border-brand-line rounded-[2rem]">
               <RotateCcw size={28} className="text-brand-cyan-dark mb-5" strokeWidth={1.5} />
-              <h4 className="text-brand-ink font-bold mb-2">Ajustes Inclusos</h4>
+              <h3 className="text-brand-ink font-bold mb-2">Ajustes Inclusos</h3>
               <p className="text-sm text-[#55615d] leading-relaxed">Até 4 rodadas de revisões para garantir um polimento de alta fidelidade.</p>
             </div>
           </div>
@@ -80,21 +80,21 @@ export default function Profissional() {
             <div className="mb-6 flex justify-center">
               <Target className="text-brand-cyan-dark" size={36} strokeWidth={1} />
             </div>
-            <h4 className="text-xl font-bold text-brand-ink mb-4">Análise Competitiva</h4>
+            <h3 className="text-xl font-bold text-brand-ink mb-4">Análise Competitiva</h3>
             <p className="text-[#55615d] text-sm leading-relaxed">Mapeamos o seu mercado regional para garantir que o seu posicionamento é inconfundível.</p>
           </div>
           <div className="p-8 border border-brand-line bg-brand-mineral rounded-[2rem]">
             <div className="mb-6 flex justify-center">
               <Zap className="text-brand-cyan-dark" size={36} strokeWidth={1} />
             </div>
-            <h4 className="text-xl font-bold text-brand-ink mb-4">Site rápido e fácil de usar</h4>
+            <h3 className="text-xl font-bold text-brand-ink mb-4">Site rápido e fácil de usar</h3>
             <p className="text-[#55615d] text-sm leading-relaxed">Revisão do código e das imagens para facilitar o carregamento e a navegação.</p>
           </div>
           <div className="p-8 border border-brand-line bg-brand-mineral rounded-[2rem]">
             <div className="mb-6 flex justify-center">
               <Check className="text-brand-cyan-dark" size={36} strokeWidth={1} />
             </div>
-            <h4 className="text-xl font-bold text-brand-ink mb-4">Escalabilidade</h4>
+            <h3 className="text-xl font-bold text-brand-ink mb-4">Escalabilidade</h3>
             <p className="text-[#55615d] text-sm leading-relaxed">Estrutura que permite adicionar páginas de serviços e campanhas conforme a empresa precisar.</p>
           </div>
         </div>

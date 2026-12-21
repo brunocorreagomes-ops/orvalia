@@ -120,7 +120,7 @@ export default function Projects({ showPortfolioLink = true }: { showPortfolioLi
                 </span>
                 <ArrowUpRight size={18} className="text-brand-muted group-hover:text-brand-ink group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" />
               </div>
-              <h4 className="text-2xl font-medium mb-3">{item.client}</h4>
+              <h3 className="text-2xl font-medium mb-3">{item.client}</h3>
               <p className="text-[#55605D] text-sm leading-relaxed mb-6">
                 {item.description}
               </p>

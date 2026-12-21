@@ -26,7 +26,7 @@ try {
   const medianLcp=samples.map(s=>s.lcp).sort((a,b)=>a-b)[1];
   console.log('Simulated mobile performance:',JSON.stringify({medianLcp,samples}));
   fs.writeFileSync('validation-screenshots/performance.json',JSON.stringify({medianLcp,samples},null,2));
-  assert(medianLcp<=4000,'Median LCP exceeds 4 seconds on simulated mobile network');
+  assert(medianLcp<=2500,'Median LCP exceeds 2.5 seconds on simulated mobile network');
   assert(samples.every(s=>s.cls<=0.1),'Unexpected layout shift');
   const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
   let received;

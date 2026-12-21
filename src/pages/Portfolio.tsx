@@ -10,7 +10,7 @@ export default function Portfolio() {
   if (project) return <ProjectDetail project={project} />;
   return (
     <div className="pt-32 pb-20 bg-brand-mineral min-h-screen">
-      <SEO title="Portfólio de Casos Reais | Orvalia Studio" description="Conheça os projetos de branding, sites e posicionamento digital criados pela Orvalia Studio em Indaiatuba." canonical="https://orvalia.com.br/portfolio/" />
+      <SEO title="Portfólio de Casos Reais | Orvalia Studio" description="Conheça os projetos de branding, sites e posicionamento digital criados pela Orvalia Studio em Indaiatuba." canonical="https://orvalia.com.br/portfolio/" schema={{ '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': 'https://orvalia.com.br/portfolio/#collection', name: 'Portfólio Orvalia Studio', url: 'https://orvalia.com.br/portfolio/', description: 'Trabalhos de identidade visual, sites e apresentação de serviços.', isPartOf: {'@id':'https://orvalia.com.br/#website'}, publisher: {'@id':'https://orvalia.com.br/#organization'}, inLanguage: 'pt-BR', mainEntity: {'@type':'ItemList', itemListElement: projects.map((item,index)=>({'@type':'ListItem', position:index+1, item:{'@type':'CreativeWork', '@id':'https://orvalia.com.br/portfolio/'+item.slug+'/#projeto', name:'Projeto '+item.client, description:item.description, url:'https://orvalia.com.br/portfolio/'+item.slug+'/', image:'https://orvalia.com.br'+item.image, creator:{'@id':'https://orvalia.com.br/#organization'}}}))} }} />
       
       <div className="container mx-auto px-6 mb-4">
         <div className="flex items-center gap-4 mb-6">

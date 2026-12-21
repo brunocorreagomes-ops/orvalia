@@ -131,7 +131,7 @@ export default function MarketingLandingPage() {
                   <div key={i} className="flex items-start gap-5 p-8 rounded-[2rem] bg-brand-mineral border border-brand-line">
                     <CheckCircle2 className="text-brand-cyan-dark shrink-0" size={24} strokeWidth={1.5} />
                     <div>
-                      <h4 className="text-brand-ink font-bold text-lg mb-2">{feature.name}</h4>
+                      <h3 className="text-brand-ink font-bold text-lg mb-2">{feature.name}</h3>
                       <p className="text-[#55615d] text-sm leading-relaxed m-0">{feature.desc}</p>
                     </div>
                   </div>
