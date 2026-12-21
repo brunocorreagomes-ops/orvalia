@@ -19,7 +19,7 @@ assert(root.includes('Tudo depende de mim.') && root.includes('Vendo menos do qu
 const hero = root.match(/<section data-contact-hero[^>]*>[\s\S]*?<\/section>/)?.[0];
 assert(hero, 'Home has a contact hero');
 assert.match(hero, /href="https:\/\/wa\.me\/[^"]+"[^>]*>Falar com Bruno no WhatsApp/);
-assert(hero.includes('href="/contato/">Enviar pelo formulário</a>'));
+assert.match(hero, /<a\b[^>]*\bhref="\/contato\/"[^>]*>Enviar pelo formulário<\/a>/);
 assert(!root.includes('Av. Presidente Kennedy') && !root.includes('contato@orvalia.com.br'), 'No unconfirmed address or mailbox');
 const sitemap = fs.readFileSync('dist/sitemap.xml', 'utf8');
 const canonicals = new Set();
