@@ -1,0 +1,83 @@
+name: Preparar atualização de segurança
+on:
+  push:
+    branches: ['feature/security-growth-v1-2']
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Atualizar React Router na linha 7
+        run: |
+          npm install --save-exact --package-lock-only --ignore-scripts react-router@7 react-router-dom@7
+          sed -i 's|react-router-dom/server|react-router|g' src/entry-server.tsx
+          npm install --save-dev --save-exact --package-lock-only --ignore-scripts vite@7 @vitejs/plugin-react@5
+          npm audit fix --package-lock-only --ignore-scripts || true
+          npm ci
+          npm ls react-router react-router-dom vite @vitejs/plugin-react
+      - name: Classificar auditoria antes da integração
+        run: |
+          mkdir -p security-candidate
+          npm audit --json > security-candidate/audit-all.json || true
+          npm audit --omit=dev --json > security-candidate/audit-production.json || true
+          node -e 'const r=require("./security-candidate/audit-production.json"); console.log(JSON.stringify(r.metadata)); if(!r.metadata || r.metadata.vulnerabilities.high || r.metadata.vulnerabilities.critical) process.exit(1)'
+          node -e 'const r=require("./security-candidate/audit-all.json"); console.log(JSON.stringify(r.metadata)); if(!r.metadata || r.metadata.vulnerabilities.high || r.metadata.vulnerabilities.critical) process.exit(1)'
+      - run: npm run typecheck
+      - run: npm run test:contact
+      - run: npm run test:analytics
+      - name: Otimizar imagens como em produção
+        run: |
+          python3 -m pip install --user --break-system-packages Pillow==11.3.0
+          python3 scripts/optimize-images.py
+      - run: npm run build
+      - run: npm run verify
+      - name: Testar navegação e formulário com dependências atualizadas
+        run: |
+          npm install --no-save --package-lock=false playwright@1.51.1
+          npx playwright install --with-deps chromium
+          npm run preview -- --host 127.0.0.1 --port 4173 > /tmp/orvalia-preview.log 2>&1 &
+          node scripts/verify-mobile.mjs
+          node scripts/verify-final.mjs
+      - name: Preparar somente arquivos da migração
+        run: |
+          mkdir -p security-candidate/src
+          cp package.json package-lock.json security-candidate/
+          cp src/entry-server.tsx security-candidate/src/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: security-candidate
+          path: security-candidate/
+          if-no-files-found: ignore
+  save-candidate:
+    needs: candidate
+    runs-on: ubuntu-24.04
+    if: github.ref == 'refs/heads/feature/security-growth-v1-2'
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: security-candidate
+          path: candidate/
+      - name: Registrar candidato aprovado apenas na branch de revisão
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          cp candidate/package.json candidate/package-lock.json .
+          cp candidate/src/entry-server.tsx src/entry-server.tsx
+          git add package.json package-lock.json src/entry-server.tsx
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --cached --quiet; then
+            git commit -m "Atualiza dependências após validação de segurança"
+            git push origin HEAD:refs/heads/feature/security-growth-v1-2
+          fi
