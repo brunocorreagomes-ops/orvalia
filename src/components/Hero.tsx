@@ -16,7 +16,7 @@ export default function Hero() {
       </div>
       <Link className="orv-hero-project" to="/portfolio/quinta-de-caraiva/">
         <figure>
-          <img src="/cases/quinta-de-caraiva-mobile.jpg" width={899} height={1536}
+          <img src="/cases/quinta-de-caraiva-mobile.jpg" width={899} height={1536} fetchPriority="high" decoding="async"
             alt="Captura da página de hospedagem com o botão Reservar sua estadia" />
           <figcaption>
             <strong>Quinta de Caraíva <ArrowUpRight size={16} aria-hidden="true" /></strong>

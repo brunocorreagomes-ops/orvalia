@@ -3,7 +3,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: ['feature/orvalia-comercial-editorial-20261214']
+    branches: ['feature/orvalia-comercial-editorial-20261214', 'feature/seo-technical-v1-1']
 permissions:
   contents: read
 concurrency:
@@ -23,6 +23,10 @@ jobs:
       - run: npm run typecheck
       - run: npm run test:contact
       - run: npm run test:analytics
+      - name: Otimizar imagens para publicação
+        run: |
+          python3 -m pip install --user --break-system-packages Pillow==11.3.0
+          python3 scripts/optimize-images.py
       - run: npm run build
       - run: npm run verify
       - name: Instalar navegador para validação
@@ -37,8 +41,13 @@ jobs:
       - name: Verificar entrega real de um contato de homologação
         if: github.event_name == 'push' && github.ref == 'refs/heads/feature/orvalia-comercial-editorial-20261214'
         run: node scripts/verify-contact-live.mjs
-      - name: Relatório de vulnerabilidades de produção
-        run: npm audit --omit=dev --json > validation-screenshots/audit-production.json || true
+      - name: Auditoria das dependências (lockfile original)
+        if: always()
+        run: |
+          mkdir -p validation-screenshots
+          npm ci --ignore-scripts
+          npm audit --json > validation-screenshots/audit-all.json || true
+          npm audit --omit=dev --json > validation-screenshots/audit-production.json || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:

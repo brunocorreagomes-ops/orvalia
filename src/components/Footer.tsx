@@ -25,7 +25,7 @@ export default function Footer() {
           
           <div className="flex flex-col sm:flex-row gap-12 md:gap-20">
             <div>
-              <h4 className="font-mono text-xs font-bold uppercase tracking-widest text-brand-cyan mb-5">Serviços</h4>
+              <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-brand-cyan mb-5">Serviços</h2>
               <ul className="space-y-4 text-sm text-[#8b9f99]">
                 <li><Link to="/consultoria-comercial/" className="hover:text-white transition-colors">Consultoria comercial</Link></li>
                 <li><Link to="/gestao-empresarial/" className="hover:text-white transition-colors">Gestão empresarial</Link></li>
@@ -35,7 +35,7 @@ export default function Footer() {
               </ul>
             </div>
             <div>
-              <h4 className="font-mono text-xs font-bold uppercase tracking-widest text-brand-cyan mb-5">Informações</h4>
+              <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-brand-cyan mb-5">Informações</h2>
               <ul className="space-y-4 text-sm text-[#8b9f99]">
                 <li><Link to="/blog/" className="hover:text-white transition-colors">Artigos e orientações</Link></li>
                 <li><Link to="/sites/" className="hover:text-white transition-colors">Sites Estratégicos</Link></li>

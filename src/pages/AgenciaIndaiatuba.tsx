@@ -127,7 +127,7 @@ export default function AgenciaIndaiatuba() {
             <div className="dna-grid gap-12">
               <div className="col-span-4 lg:col-span-5 space-y-16">
                 <div>
-                  <h3 className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-brand-cyan-dark mb-6">Atendimento Regional</h3>
+                  <h2 className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-brand-cyan-dark mb-6">Atendimento Regional</h2>
                   <div className="flex items-start gap-5 text-brand-ink">
                     <MapPin className="text-brand-cyan-dark shrink-0 mt-1" size={24} />
                     <p className="text-lg leading-relaxed text-[#475553]">
@@ -137,7 +137,7 @@ export default function AgenciaIndaiatuba() {
                 </div>
 
                 <div>
-                  <h3 className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-brand-cyan-dark mb-6">Contato Direto</h3>
+                  <h2 className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-brand-cyan-dark mb-6">Contato Direto</h2>
                   <ul className="space-y-6">
                     <li className="flex items-center gap-5 text-brand-ink">
                       <Phone className="text-brand-cyan-dark" size={20} />
@@ -156,22 +156,22 @@ export default function AgenciaIndaiatuba() {
               </div>
 
               <div className="col-span-4 lg:col-span-7 p-6 md:p-14 surface-secondary editorial-panel border border-brand-line flex flex-col justify-center space-y-10">
-                <h4 className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-brand-cyan-dark">Dinâmica de Atendimento</h4>
+                <h3 className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-brand-cyan-dark">Dinâmica de Atendimento</h3>
                 <div className="space-y-8">
                   <div>
-                    <h5 className="text-brand-ink font-bold text-xl mb-3">1. Primeiro contato</h5>
+                    <h4 className="text-brand-ink font-bold text-xl mb-3">1. Primeiro contato</h4>
                     <p className="text-[#55615d] text-base leading-relaxed">
                       Tudo começa com uma conversa direta e sem intermediários. Você nos conta sobre seus objetivos de negócio e nós realizamos um diagnóstico prévio da sua presença digital.
                     </p>
                   </div>
                   <div className="border-t border-brand-line pt-8">
-                    <h5 className="text-brand-ink font-bold text-xl mb-3">2. Diagnóstico Personalizado</h5>
+                    <h4 className="text-brand-ink font-bold text-xl mb-3">2. Diagnóstico Personalizado</h4>
                     <p className="text-[#55615d] text-base leading-relaxed">
                       Apresentamos caminhos claros e os melhores pontos de partida para estruturar o seu design estratégico, seja para um lançamento rápido ou um reposicionamento completo de marca.
                     </p>
                   </div>
                   <div className="border-t border-brand-line pt-8">
-                    <h5 className="text-brand-ink font-bold text-xl mb-3">3. Reuniões sob Demanda</h5>
+                    <h4 className="text-brand-ink font-bold text-xl mb-3">3. Reuniões sob Demanda</h4>
                     <p className="text-[#55615d] text-base leading-relaxed">
                       Nossas sessões e alinhamentos de entrega são realizados de forma 100% online ou presenciais combinados estrategicamente em Indaiatuba e região, sempre com agendamento prévio.
                     </p>
@@ -266,7 +266,7 @@ export default function AgenciaIndaiatuba() {
           <section className="py-24 border-t border-brand-line">
             <div className="dna-grid mb-16">
               <div className="col-span-4 lg:col-span-12">
-                <h3 className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-brand-cyan-dark mb-4">Casos de Sucesso Local</h3>
+                <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-brand-cyan-dark mb-4">Casos de Sucesso Local</p>
                 <h2 className="section-title text-4xl font-sans font-medium text-brand-ink leading-[1.05] tracking-tight">
                   Projetos em <span className="italic font-serif font-light text-[#55605D]">Indaiatuba</span>
                 </h2>
@@ -298,7 +298,7 @@ export default function AgenciaIndaiatuba() {
                     <div className="flex justify-between items-start mb-6">
                       <div>
                         <span className="font-mono text-xs font-bold uppercase tracking-widest text-brand-cyan-dark mb-3 block">{project.category}</span>
-                        <h4 className="text-3xl font-medium text-brand-ink">{project.title}</h4>
+                        <h3 className="text-3xl font-medium text-brand-ink">{project.title}</h3>
                       </div>
                       <ArrowUpRight size={28} className="text-brand-muted shrink-0 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
                     </div>
@@ -316,7 +316,7 @@ export default function AgenciaIndaiatuba() {
           <section className="py-24 border-t border-brand-line">
             <div className="dna-grid mb-16">
               <div className="col-span-4 lg:col-span-8">
-                <h3 className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-brand-cyan-dark mb-4">Dúvidas Frequentes</h3>
+                <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-brand-cyan-dark mb-4">Dúvidas Frequentes</p>
                 <h2 className="section-title text-4xl md:text-5xl font-sans font-medium text-brand-ink leading-[1.05] tracking-tight mb-8">
                   Estratégia e Design <br /> <span className="italic font-serif font-light text-[#55605D]">EM INDAIATUBA.</span>
                 </h2>
@@ -340,7 +340,7 @@ export default function AgenciaIndaiatuba() {
                     }
                   ].map((faq, idx) => (
                     <div key={idx} className="group">
-                      <h4 className="text-xl font-bold text-brand-ink mb-4">{faq.q}</h4>
+                      <h3 className="text-xl font-bold text-brand-ink mb-4">{faq.q}</h3>
                       <p className="text-[#55615d] text-lg leading-relaxed">{faq.a}</p>
                     </div>
                   ))}
@@ -353,7 +353,7 @@ export default function AgenciaIndaiatuba() {
                   <div className="flex gap-2 mb-6">
                      <span className="block w-2.5 h-2.5 rounded-full bg-brand-cyan"></span>
                   </div>
-                  <h4 className="text-2xl font-medium mb-4">Precision Editorial</h4>
+                  <h3 className="text-2xl font-medium mb-4">Precision Editorial</h3>
                   <p className="text-brand-mist text-base leading-relaxed mb-10">
                     Identidade visual, textos e sites para apresentar os serviços de empresas de Indaiatuba e região.
                   </p>

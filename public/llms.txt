@@ -1,11 +1,15 @@
 # Orvalia Studio
 
-Estúdio de estratégia de marca, identidade visual, criação de sites, análise de presença digital, conteúdo para redes sociais e revisão de presença nas buscas. Base em Indaiatuba, São Paulo; atendimento a Campinas e região e projetos conduzidos remotamente.
+> Consultoria empresarial e comercial sob medida, com base em Indaiatuba, São Paulo; atendimento a Campinas e região e projetos remotos em todo o Brasil.
 
 Direção: Bruno Correa Gomes. Nome público do estúdio: Orvalia Studio.
 
 ## Páginas principais
 - Início: https://orvalia.com.br/
+- Consultoria comercial: https://orvalia.com.br/consultoria-comercial/
+- Gestão empresarial: https://orvalia.com.br/gestao-empresarial/
+- Marca, marketing e sites: https://orvalia.com.br/marketing-digital/
+- Automação e inteligência artificial: https://orvalia.com.br/automacao-empresarial/
 - Branding: https://orvalia.com.br/branding/
 - Sites estratégicos: https://orvalia.com.br/sites/
 - SEO, GEO e buscas com IA: https://orvalia.com.br/seo-geo/
@@ -16,6 +20,12 @@ Direção: Bruno Correa Gomes. Nome público do estúdio: Orvalia Studio.
 - Contato: https://orvalia.com.br/contato/
 
 ## Serviços e escopo
+Consultoria comercial: Acompanhamento de orçamentos e oportunidades de venda.
+Gestão empresarial: Organização de processos, responsabilidades e rotinas.
+Marca, marketing e sites: Identidade visual, sites e presença digital.
+Automação e inteligência artificial: Automação de tarefas repetitivas e organização de informações.
+Cada projeto começa com diagnóstico e proposta personalizada: entregas, prazos, investimento e acompanhamento são combinados antes da contratação.
+
 Branding: posicionamento, identidade visual e linguagem para apresentar a oferta e o momento da empresa.
 Sites: arquitetura das informações, páginas de serviços, experiência no celular, portfólio e caminhos de contato.
 SEO e GEO: diagnóstico técnico, revisão de conteúdo e informações locais, navegação, metadados e dados estruturados coerentes com as páginas visíveis. Implementação e acompanhamento dependem do escopo contratado e dos acessos autorizados.
