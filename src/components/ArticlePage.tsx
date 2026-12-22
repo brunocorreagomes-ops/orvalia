@@ -48,7 +48,7 @@ export default function ArticlePage({ id }: { id: string }) {
         headline: article.title, description: article.description, image: [image],
         datePublished: article.published || undefined, dateModified: article.modified,
         inLanguage: 'pt-BR', articleSection: categories[article.category],
-        author: { '@id': 'https://orvalia.com.br/#organization' },
+        author: { '@type': 'Organization', '@id': 'https://orvalia.com.br/#organization', name: editorialOrganization.name, url: editorialOrganization.url },
         publisher: { '@id': 'https://orvalia.com.br/#organization' },
         mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
         isPartOf: { '@type': 'Blog', '@id': 'https://orvalia.com.br/blog/#blog' },
