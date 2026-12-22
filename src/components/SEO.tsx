@@ -1,3 +1,4 @@
+import { entityGraph } from "../data/entity";
 import { Helmet } from "react-helmet-async";
 
 interface SEOProps {
@@ -43,9 +44,9 @@ export default function SEO({ title, description, canonical, schema, type = "web
       <meta name="twitter:title" content={socialTitle || title} />
       <meta name="twitter:description" content={socialDescription || description} />
 
-      {schema && (
+      {(
         <script type="application/ld+json">
-          {JSON.stringify(schema).replace(/</g, "\\u003c")}
+          {JSON.stringify(schema || { ...entityGraph, "@graph": [...entityGraph["@graph"], { "@type": canonical.endsWith("/contato/") ? "ContactPage" : "WebPage", "@id": canonical + "#webpage", url: canonical, name: title, description, publisher: { "@id": "https://orvalia.com.br/#organization" } }] }).replace(/</g, "\\u003c")}
         </script>
       )}
     </Helmet>
