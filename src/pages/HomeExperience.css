@@ -1,0 +1,25 @@
+.orv-experience .orv-journey{padding-block:1.5rem 1.75rem}
+.orv-journey>p{font-size:.875rem;font-weight:600;margin-bottom:.75rem}
+.orv-journey-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}
+.orv-journey-links a{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.85rem 1rem;border:1px solid currentColor;border-radius:4px;font-size:.9rem;line-height:1.4;min-height:48px}
+.orv-journey-links a:hover{background:#e1eae5;color:#183b38}
+.orv-experience a:focus-visible,.orv-experience summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.orv-problem-detail{margin-top:1rem;border-top:1px solid rgba(100,120,110,.3)}
+.orv-problem-detail summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:.75rem;min-height:44px;font-weight:600;font-size:.9rem;list-style:none}
+.orv-problem-detail summary::-webkit-details-marker{display:none}
+.orv-problem-detail[open] summary span{transform:rotate(45deg)}
+.orv-method li{position:relative}
+.orv-method li::before{content:"";position:absolute;top:-1px;left:0;width:2rem;height:2px;background:#398b80}
+@media(max-width:767px){.orv-journey-links{grid-template-columns:repeat(2,minmax(0,1fr))}.orv-journey-links a{padding:.75rem;font-size:.85rem}}
+@media(prefers-reduced-motion:no-preference){
+.orv-journey-links a,.orv-problem-detail summary span,.orv-experience .orv-service-row>span:last-child,.orv-experience .orv-project-image img{transition:transform 220ms ease,background-color 220ms ease,color 220ms ease}
+.orv-experience .orv-service-row:hover>span:last-child,.orv-experience .orv-service-row:focus-visible>span:last-child{transform:translate(3px,-3px)}
+.orv-experience .orv-project-image{overflow:hidden}
+.orv-experience .orv-project:hover img,.orv-experience .orv-project:focus-visible img{transform:scale(1.025)}
+.orv-experience .orv-opening-label,.orv-experience .orv-opening-copy .orv-actions{animation:orv-editorial-enter 420ms ease-out both}
+.orv-experience .orv-opening-copy .orv-actions{animation-delay:80ms}
+.orv-problem-detail[open]>p{animation:orv-editorial-enter 180ms ease-out}
+@keyframes orv-editorial-enter{from{transform:translateY(6px);opacity:.85}to{transform:translateY(0);opacity:1}}
+@supports(animation-timeline:view()){.orv-method li::before{transform-origin:left;animation:orv-method-progress linear both;animation-timeline:view();animation-range:entry 0% entry 100%}@keyframes orv-method-progress{from{transform:scaleX(.2)}to{transform:scaleX(1)}}}
+}
+@media(prefers-reduced-motion:reduce){.orv-experience *,.orv-experience *::before,.orv-experience *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
