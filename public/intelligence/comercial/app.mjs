@@ -1,4 +1,4 @@
-import {seed,valid,load,save,dateAt,age,metrics,recommend,csv} from './model.mjs';
+import {seed,valid,load,save,dateAt,age,metrics,recommend,csv,restore} from './model.mjs';
 const $=id=>document.getElementById(id);
 let storage;try{storage=window.localStorage}catch{}
 let {rows,warning}=load(storage),editing=null;
@@ -10,3 +10,5 @@ function render(){ $('notice').textContent=warning;const m=metrics(rows);$('stat
 $('date').max=dateAt();$('form').onsubmit=e=>{e.preventDefault();const r={id:editing||crypto.randomUUID(),name:$('name').value.trim(),value:Number($('value').value),status:$('status').value,date:$('date').value};if(!valid(r)){$('notice').textContent='Revise os dados informados.';return}rows=editing?rows.map(x=>x.id===editing?r:x):[...rows,r];clear();persist()};$('cancel').onclick=clear;$('filter').onchange=render;$('reset').onclick=()=>{if(confirm('Substituir todos os registros pelos exemplos fictícios?')){rows=seed();clear();persist()}};
 function download(content,type,name){const url=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 $('export').onclick=()=>download(csv(rows),'text/csv;charset=utf-8','orvalia-comercial.csv');$('backup').onclick=()=>download(JSON.stringify(rows,null,2),'application/json','orvalia-comercial.json');clear();render();
+
+$('restore').onchange=async()=>{const input=$('restore'),file=input.files[0];try{if(!file)return;if(file.size>2000000)throw Error('Backup excede o limite.');const candidate=restore(await file.text());if(!confirm('Substituir todos os registros pelo backup selecionado?'))return;if(!save(storage,candidate))throw Error('Não foi possível persistir o backup.');rows=candidate;clear();warning='Backup restaurado.';render()}catch(e){$('notice').textContent='Restauração recusada: '+e.message}finally{input.value=''}};
