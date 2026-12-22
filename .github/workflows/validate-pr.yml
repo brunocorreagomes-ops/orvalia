@@ -39,6 +39,7 @@ jobs:
           node scripts/verify-mobile.mjs
           node scripts/verify-final.mjs
           node scripts/verify-intelligence-commercial-browser.mjs
+          node scripts/verify-experience-browser.mjs
       - name: Verificar entrega real de um contato de homologação
         if: github.event_name == 'push' && github.ref == 'refs/heads/feature/orvalia-comercial-editorial-20261214'
         run: node scripts/verify-contact-live.mjs

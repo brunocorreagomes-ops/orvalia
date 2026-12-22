@@ -1,3 +1,4 @@
+import "./HomeExperience.css";
 import { Link } from "react-router-dom";
 import { homeFaqs } from "../data/studio";
 import { entityGraph } from "../data/entity";
@@ -21,7 +22,19 @@ export default function Home() {
         schema={orgSchema}
       />
       {/* Abertura e identificação do público */}
-      <Hero />
+      <div className="orv-experience">
+      <Hero priorityNavigation={(
+      <nav className="orv-journey" aria-label="Escolha sua prioridade">
+        <p>O que você quer melhorar hoje?</p>
+        <div className="orv-journey-links">
+          <Link to="/consultoria-comercial/">Vender melhor <span aria-hidden="true">↗</span></Link>
+          <Link to="/gestao-empresarial/">Organizar a operação <span aria-hidden="true">↗</span></Link>
+          <Link to="/marketing-digital/">Atrair clientes <span aria-hidden="true">↗</span></Link>
+          <Link to="/automacao-empresarial/">Ganhar tempo <span aria-hidden="true">↗</span></Link>
+        </div>
+      </nav>
+      )} />
+
       <section id="areas" className="scroll-mt-28 py-12 md:py-20 bg-brand-warm border-t border-brand-line">
         <div className="container mx-auto px-6">
           
@@ -30,29 +43,29 @@ export default function Home() {
             <article id="strategy" className="orv-problem scroll-mt-28">
               <h3 className="text-2xl font-medium tracking-tight mb-3">Tudo depende de mim.</h3>
               <p className="text-brand-muted leading-relaxed">Pedidos atrasados, falta de controle, responsabilidades indefinidas e decisões sem informação.</p>
-              <p className="font-semibold mt-4 text-brand-ink">O que buscamos melhorar:</p><p className="mt-1 text-brand-muted">Processos claros, prazos, responsabilidades e controle de custos e resultados.</p>
+              <details className="orv-problem-detail"><summary>O que buscamos melhorar <span aria-hidden="true">+</span></summary><p className="mt-2 text-brand-muted">Processos claros, prazos, responsabilidades e controle de custos e resultados.</p></details>
             </article>
             <article className="orv-problem scroll-mt-28">
               <h3 className="text-2xl font-medium tracking-tight mb-3">Vendo menos do que poderia.</h3>
               <p className="text-brand-muted leading-relaxed">Orçamentos sem retorno, clientes que não chegam e uma oferta que não comunica seu valor.</p>
-              <p className="font-semibold mt-4 text-brand-ink">O que buscamos melhorar:</p><p className="mt-1 text-brand-muted">Captação, acompanhamento comercial, posicionamento e conversão de oportunidades.</p>
+              <details className="orv-problem-detail"><summary>O que buscamos melhorar <span aria-hidden="true">+</span></summary><p className="mt-2 text-brand-muted">Captação, acompanhamento comercial, posicionamento e conversão de oportunidades.</p></details>
             </article>
             <article className="orv-problem scroll-mt-28">
               <h3 className="text-2xl font-medium tracking-tight mb-3">Minha equipe perde tempo.</h3>
               <p className="text-brand-muted leading-relaxed">Perguntas repetidas, cadastros manuais e informações espalhadas em mensagens e planilhas.</p>
-              <p className="font-semibold mt-4 text-brand-ink">O que buscamos melhorar:</p><p className="mt-1 text-brand-muted">Rotinas mais simples, informações acessíveis e automação com supervisão humana.</p>
+              <details className="orv-problem-detail"><summary>O que buscamos melhorar <span aria-hidden="true">+</span></summary><p className="mt-2 text-brand-muted">Rotinas mais simples, informações acessíveis e automação com supervisão humana.</p></details>
             </article>
           </div>
           <Link to="/contato/" className="project-detail-link inline-block mt-6">Quero entender o que posso melhorar ↗</Link>
-          <div className="mt-9 pt-6 border-t border-brand-line">
-            <h3 className="text-xl font-semibold mb-4">Cada negócio tem uma realidade diferente.</h3>
+          <details className="orv-sector-detail mt-9 pt-6 border-t border-brand-line">
+            <summary><h3 className="text-xl font-semibold">Cada negócio tem uma realidade diferente.</h3><span aria-hidden="true">+</span></summary>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-sm text-brand-muted leading-relaxed">
               <p><strong className="text-brand-ink block mb-1">Marcenaria</strong>Organizar pedidos, prazos, custos e responsabilidades para reduzir atrasos e acompanhar a produção.</p>
               <p><strong className="text-brand-ink block mb-1">Empresa de serviços</strong>Estruturar orçamentos e retornos comerciais para não perder oportunidades por falta de acompanhamento.</p>
               <p><strong className="text-brand-ink block mb-1">Pousada</strong>Facilitar a descoberta do negócio, o atendimento e as solicitações de reserva.</p>
             </div>
             <p className="text-xs text-brand-muted mt-4">Exemplos de necessidades e soluções possíveis, não resultados comprovados de projetos anteriores.</p>
-          </div>
+          </details>
         </div>
       </section>
       {/* 4. MÉTODO */}
@@ -76,7 +89,7 @@ export default function Home() {
       <section id="metodo" className="scroll-mt-28 py-12 md:py-20 bg-brand-warm border-t border-brand-line">
         <div className="container mx-auto px-6">
           <h2 className="text-3xl md:text-5xl font-medium tracking-tight mb-4">Cada projeto é único.</h2><p className="orv-intro mb-8">O Método Orvalia organiza o trabalho em quatro etapas: diagnóstico, estruturação, implementação e acompanhamento. Não entregamos soluções prontas. O trabalho começa com sua realidade, seu orçamento e suas prioridades.</p>
-          <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <ol className="orv-method grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
               ["01", "Você conta o problema", "Entendemos seu segmento, equipe, clientes, números e prioridades. Não existe uma solução igual para todos."],
               ["02", "Definimos a solução", "Identificamos causas, priorizamos ações e definimos entregas, indicadores, valores e prazos com você."],
@@ -124,6 +137,7 @@ export default function Home() {
 
       {/* CTA FINAL */}
       <CTA />
+      </div>
     </>
   );
 }
