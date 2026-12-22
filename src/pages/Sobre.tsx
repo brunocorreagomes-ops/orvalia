@@ -1,10 +1,11 @@
+import { entityGraph } from "../data/entity";
 import SEO from "../components/SEO";
 import BrunoSection from "../components/BrunoSection";
 
 export default function Sobre() {
   return (
     <div className="pt-32 pb-20 bg-brand-warm min-h-screen">
-      <SEO title="Sobre Nós | Orvalia Studio" description="Conheça a Orvalia Studio, consultoria de posicionamento digital, branding e criação de sites em Indaiatuba e região." canonical="https://orvalia.com.br/sobre/" />
+      <SEO title="Sobre Nós | Orvalia Studio" description="Conheça Bruno Correa Gomes, fundador da Orvalia Studio: consultoria comercial, gestão empresarial, marketing e automação em Indaiatuba." canonical="https://orvalia.com.br/sobre/" schema={entityGraph} />
       
       <div className="container mx-auto px-6 mb-8">
         <div className="flex items-center gap-4 mb-6">
@@ -19,6 +20,7 @@ export default function Sobre() {
       </div>
 
       <BrunoSection />
+      <section className="container mx-auto px-6 mt-8"><h2 className="text-3xl font-medium mb-4">Experiência aplicada aos negócios</h2><p className="text-brand-muted leading-relaxed max-w-3xl">Bruno Correa Gomes reúne 18 anos de experiência no setor financeiro, com atuação em gestão comercial e liderança regional. Na Orvalia, essa experiência orienta o diagnóstico, a definição de prioridades e o acompanhamento de soluções empresariais.</p></section>
     </div>
   );
 }

@@ -1,20 +1,13 @@
 import { Link } from "react-router-dom";
-import { homeFaqs, studioProfile } from "../data/studio";
+import { homeFaqs } from "../data/studio";
+import { entityGraph } from "../data/entity";
 import SEO from "../components/SEO";
 import Hero from "../components/Hero";
 import { projects } from "../data/projects";
 import BrunoSection from "../components/BrunoSection";
 import CTA from "../components/CTA";
 
-const orgSchema = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    { '@type': 'ProfessionalService', '@id': 'https://orvalia.com.br/#organization', name: studioProfile.name, url: 'https://orvalia.com.br/', logo: 'https://orvalia.com.br/brand/v12e/orvalia-wordmark-light.svg', description: 'Consultoria empresarial, estruturação de processos, estratégia comercial, branding, sites e assistentes de inteligência artificial personalizados. Base em Indaiatuba, São Paulo; atendimento a Campinas e região e projetos a distância.', email: studioProfile.email, telephone: studioProfile.telephone, hasOfferCatalog: {"@type":"OfferCatalog","name":"Serviços da Orvalia","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Consultoria comercial","url":"https://orvalia.com.br/consultoria-comercial/","description":"Acompanhamento de orçamentos e oportunidades de venda.","provider":{"@id":"https://orvalia.com.br/#organization"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Gestão empresarial","url":"https://orvalia.com.br/gestao-empresarial/","description":"Organização de processos, responsabilidades e rotinas.","provider":{"@id":"https://orvalia.com.br/#organization"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Marca, marketing e sites","url":"https://orvalia.com.br/marketing-digital/","description":"Identidade visual, sites e presença digital.","provider":{"@id":"https://orvalia.com.br/#organization"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Automação e inteligência artificial","url":"https://orvalia.com.br/automacao-empresarial/","description":"Automação de tarefas repetitivas e organização de informações.","provider":{"@id":"https://orvalia.com.br/#organization"}}}]}, knowsAbout: ["Consultoria comercial","Gestão empresarial","Organização de processos","Marketing e presença digital","Automação empresarial","Inteligência artificial","Identidade visual","Criação de sites","SEO local e técnico"], address: { '@type': 'PostalAddress', addressLocality: 'Indaiatuba', addressRegion: 'SP', addressCountry: 'BR' }, areaServed: studioProfile.areas, founder: { '@id': 'https://orvalia.com.br/#founder' } },
-    { '@type': 'Person', '@id': 'https://orvalia.com.br/#founder', name: studioProfile.founder, jobTitle: 'Fundador e responsável pelos projetos da Orvalia', sameAs: [studioProfile.linkedin], worksFor: { '@id': 'https://orvalia.com.br/#organization' } },
-    { '@type': 'WebSite', '@id': 'https://orvalia.com.br/#website', name: studioProfile.name, url: 'https://orvalia.com.br/', inLanguage: 'pt-BR', publisher: { '@id': 'https://orvalia.com.br/#organization' } },
-    { '@type': 'FAQPage', '@id': 'https://orvalia.com.br/#faq', mainEntity: homeFaqs.map(item => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } })) },
-  ],
-};
+const orgSchema = { ...entityGraph, '@graph': [...entityGraph['@graph'], { '@type': 'FAQPage', '@id': 'https://orvalia.com.br/#faq', mainEntity: homeFaqs.map(item => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } })) }] };
 
 export default function Home() {
   return (
@@ -82,7 +75,7 @@ export default function Home() {
 
       <section id="metodo" className="scroll-mt-28 py-12 md:py-20 bg-brand-warm border-t border-brand-line">
         <div className="container mx-auto px-6">
-          <h2 className="text-3xl md:text-5xl font-medium tracking-tight mb-4">Cada projeto é único.</h2><p className="orv-intro mb-8">Temos um método próprio, mas não entregamos soluções prontas. O trabalho começa com sua realidade, seu orçamento e suas prioridades.</p>
+          <h2 className="text-3xl md:text-5xl font-medium tracking-tight mb-4">Cada projeto é único.</h2><p className="orv-intro mb-8">O Método Orvalia organiza o trabalho em quatro etapas: diagnóstico, estruturação, implementação e acompanhamento. Não entregamos soluções prontas. O trabalho começa com sua realidade, seu orçamento e suas prioridades.</p>
           <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
               ["01", "Você conta o problema", "Entendemos seu segmento, equipe, clientes, números e prioridades. Não existe uma solução igual para todos."],
