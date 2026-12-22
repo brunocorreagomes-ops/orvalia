@@ -23,8 +23,8 @@ export default function Home() {
       />
       {/* Abertura e identificação do público */}
       <div className="orv-experience">
-      <Hero />
-      <nav className="orv-journey container mx-auto px-6" aria-label="Escolha sua prioridade">
+      <Hero priorityNavigation={(
+      <nav className="orv-journey" aria-label="Escolha sua prioridade">
         <p>O que você quer melhorar hoje?</p>
         <div className="orv-journey-links">
           <Link to="/consultoria-comercial/">Vender melhor <span aria-hidden="true">↗</span></Link>
@@ -33,6 +33,8 @@ export default function Home() {
           <Link to="/automacao-empresarial/">Ganhar tempo <span aria-hidden="true">↗</span></Link>
         </div>
       </nav>
+      )} />
+
       <section id="areas" className="scroll-mt-28 py-12 md:py-20 bg-brand-warm border-t border-brand-line">
         <div className="container mx-auto px-6">
           
@@ -55,15 +57,15 @@ export default function Home() {
             </article>
           </div>
           <Link to="/contato/" className="project-detail-link inline-block mt-6">Quero entender o que posso melhorar ↗</Link>
-          <div className="mt-9 pt-6 border-t border-brand-line">
-            <h3 className="text-xl font-semibold mb-4">Cada negócio tem uma realidade diferente.</h3>
+          <details className="orv-sector-detail mt-9 pt-6 border-t border-brand-line">
+            <summary><h3 className="text-xl font-semibold">Cada negócio tem uma realidade diferente.</h3><span aria-hidden="true">+</span></summary>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-sm text-brand-muted leading-relaxed">
               <p><strong className="text-brand-ink block mb-1">Marcenaria</strong>Organizar pedidos, prazos, custos e responsabilidades para reduzir atrasos e acompanhar a produção.</p>
               <p><strong className="text-brand-ink block mb-1">Empresa de serviços</strong>Estruturar orçamentos e retornos comerciais para não perder oportunidades por falta de acompanhamento.</p>
               <p><strong className="text-brand-ink block mb-1">Pousada</strong>Facilitar a descoberta do negócio, o atendimento e as solicitações de reserva.</p>
             </div>
             <p className="text-xs text-brand-muted mt-4">Exemplos de necessidades e soluções possíveis, não resultados comprovados de projetos anteriores.</p>
-          </div>
+          </details>
         </div>
       </section>
       {/* 4. MÉTODO */}
