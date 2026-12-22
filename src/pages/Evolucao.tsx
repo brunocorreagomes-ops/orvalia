@@ -1,3 +1,4 @@
+import SEO from "../components/SEO";
 import { motion } from "framer-motion";
 import { ChevronLeft, Check, Clock, RotateCcw, Globe, BarChart3, Infinity } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -5,6 +6,7 @@ import { Link } from "react-router-dom";
 export default function Evolucao() {
   return (
     <section className="min-h-screen bg-brand-ink text-brand-mineral pt-32 md:pt-40 pb-20 px-6 md:px-12 lg:px-24">
+      <SEO title="Plano Evolução | Orvalia Studio" description="Acompanhamento contínuo para revisar conteúdo, atualizar o site e organizar melhorias digitais." canonical="https://orvalia.com.br/plano-evolucao/" />
       <Link to="/" className="inline-flex items-center gap-2 text-[#8b9f99] hover:text-white mb-10 md:mb-12 transition-colors border-b border-transparent hover:border-white pb-1">
         <ChevronLeft size={16} />
         <span className="font-mono text-xs uppercase tracking-widest font-bold">Voltar para a página inicial</span>
