@@ -35,3 +35,28 @@
 .orv-experience .orv-problem,.orv-experience .orv-project{animation:orv-editorial-enter linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
 }
 }
+
+/* V1.7.1 — a continuous editorial line, not decorative effects. */
+.orv-experience .orv-opening-copy .orv-journey{padding:0;margin-top:1.5rem}
+.orv-experience .orv-opening-copy .orv-journey-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1rem}
+.orv-experience .orv-opening-copy .orv-journey-links a{min-height:44px;padding:.55rem .15rem}
+.orv-experience .orv-opening-copy .orv-actions{margin-top:1rem}
+.orv-sector-detail>summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;cursor:pointer;list-style:none;min-height:44px}
+.orv-sector-detail>summary::-webkit-details-marker{display:none}
+.orv-sector-detail[open]>summary{margin-bottom:1rem}
+.orv-sector-detail[open]>summary>span{transform:rotate(45deg)}
+.orv-experience .orv-opening-label::after{content:"";display:block;width:3rem;height:2px;background:#006a67;margin-top:.75rem;transform-origin:left}
+.orv-experience .orv-method li::before{width:100%;background:#006a67}
+.orv-experience :is(section[id],article[id],a,summary){scroll-margin-top:100px}
+@media(max-width:639px){
+.orv-experience .orv-opening{padding-top:100px}
+.orv-experience .orv-opening-copy .orv-intro{margin-top:14px}
+.orv-experience .orv-opening-copy .orv-journey{margin-top:1rem}
+.orv-experience .orv-opening-copy .orv-note{margin-top:8px}
+.orv-experience :is(#areas,#metodo,#cases,#formas-trabalhar){padding-block:2.5rem}
+}
+@media(prefers-reduced-motion:no-preference){
+.orv-experience .orv-opening-label::after{animation:orv-line 650ms cubic-bezier(.2,.7,.2,1) both}
+.orv-sector-detail[open]>div{animation:orv-editorial-enter 200ms ease-out}
+@keyframes orv-line{from{transform:scaleX(.15)}to{transform:scaleX(1)}}
+}
