@@ -48,7 +48,7 @@ export default function ArticlePage({ id }: { id: string }) {
         headline: article.title, description: article.description, image: [image],
         datePublished: article.published || undefined, dateModified: article.modified,
         inLanguage: 'pt-BR', articleSection: categories[article.category],
-        author: { '@type': 'Organization', name: 'Orvalia Studio', url: 'https://orvalia.com.br/sobre/' },
+        author: { '@id': 'https://orvalia.com.br/#organization' },
         publisher: { '@id': 'https://orvalia.com.br/#organization' },
         mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
         isPartOf: { '@type': 'Blog', '@id': 'https://orvalia.com.br/blog/#blog' },
@@ -122,7 +122,7 @@ export default function ArticlePage({ id }: { id: string }) {
                 <ul>{article.sources.map(source => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label} ↗</a></li>)}</ul>
               </section>}
             </div>
-            <div className="article-author"><span className="editorial-label">Sobre a publicação</span><p>Conteúdo editorial da <Link to="/sobre/">Orvalia Studio</Link>, estúdio de estratégia de marca, identidade visual e sites com base em Indaiatuba. Orientações práticas para organizar a apresentação de empresas e profissionais.</p></div>
+            <div className="article-author"><span className="editorial-label">Sobre a publicação</span><p>Conteúdo editorial da <Link to="/sobre/">Orvalia Studio</Link>, consultoria empresarial com base em Indaiatuba. Orientações práticas sobre estratégia, comunicação e soluções digitais.</p><p><Link to={article.category === "branding" ? "/branding/" : article.category === "sites" ? "/sites/" : article.category === "busca" ? "/seo-geo/" : "/marketing-digital/"}>Conheça o serviço relacionado ↗</Link></p></div>
           </div>
         </div>
         {relatedProjects.length > 0 ? <section className="article-related" aria-label="Projetos relacionados"><span className="editorial-label">Do conteúdo à prática</span><h2>Conheça os materiais apresentados.</h2><div>{relatedProjects.map(project => <Link key={project.slug} to={`/portfolio/${project.slug}/`}><h3>{project.client}</h3><p>{project.description}</p><span className="article-related-action">Conhecer o projeto <ArrowUpRight size={17} /></span></Link>)}</div></section> : null}
