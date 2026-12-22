@@ -23,3 +23,15 @@
 @supports(animation-timeline:view()){.orv-method li::before{transform-origin:left;animation:orv-method-progress linear both;animation-timeline:view();animation-range:entry 0% entry 100%}@keyframes orv-method-progress{from{transform:scaleX(.2)}to{transform:scaleX(1)}}}
 }
 @media(prefers-reduced-motion:reduce){.orv-experience *,.orv-experience *::before,.orv-experience *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Editorial index rather than a second row of primary buttons. */
+.orv-journey-links a{border:0;border-top:1px solid #a8b9b1;border-radius:0;padding-inline:.25rem;color:#173d3b;font-weight:600}
+.orv-journey-links a span{color:#006b65}
+.orv-journey-links a:hover{background:transparent;color:#006b65;border-color:#006b65}
+@media(prefers-reduced-motion:no-preference){
+.orv-journey-links a span{transition:transform 220ms ease}
+.orv-journey-links a:hover span,.orv-journey-links a:focus-visible span{transform:translate(3px,-3px)}
+@supports(animation-timeline:view()){
+.orv-experience .orv-problem,.orv-experience .orv-project{animation:orv-editorial-enter linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
+}
+}
